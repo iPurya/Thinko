@@ -1,0 +1,21 @@
+[project]
+name = "quizrush"
+version = "0.1.0"
+description = "A small Kahoot-style real-time multiplayer quiz website"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+    "itsdangerous>=2.2.0",
+    "jinja2>=3.1.6",
+    "pwdlib[argon2]>=0.4.2",
+    "python-multipart>=0.0.34",
+    "sqlmodel>=0.0.50",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
