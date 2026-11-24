@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Science",
+    "description": "Physics, chemistry, biology and space",
+    "emoji": "🔬",
+    "questions": [
+      {"text": "What is the chemical symbol for gold?", "options": ["Ag", "Au", "Gd", "Go"], "answer": 1},
+      {"text": "Which planet is known as the Red Planet?", "options": ["Mars", "Venus", "Jupiter", "Saturn"], "answer": 0},
+      {"text": "What gas do plants absorb from the air?", "options": ["Oxygen", "Nitrogen", "Helium", "Carbon dioxide"], "answer": 3}
+    ]
+  },
+  {
+    "name": "History",
+    "description": "Events and people that shaped the world",
+    "emoji": "📜",
+    "questions": [
+      {"text": "Which ancient civilization built the pyramids of Giza?", "options": ["Romans", "Greeks", "Egyptians", "Persians"], "answer": 2},
+      {"text": "In which year did World War II end?", "options": ["1918", "1945", "1939", "1950"], "answer": 1},
+      {"text": "Who was the first person to walk on the Moon?", "options": ["Yuri Gagarin", "Buzz Aldrin", "Neil Armstrong", "John Glenn"], "answer": 2}
+    ]
+  }
+]

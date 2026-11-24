@@ -1,0 +1,52 @@
+"""Shared pytest fixtures and helpers.
+
+Every test gets a fresh in-memory SQLite database, so tests never touch the
+real `quizrush.db` file and never affect each other.
+"""
+
+from collections.abc import Iterator
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import Engine
+from sqlalchemy.pool import StaticPool
+from sqlmodel import Session, SQLModel, create_engine
+
+from app import config, database
+from app.main import app
+
+FIXTURES_DIR = Path(__file__).parent / "fixtures"
+SMALL_FILE = FIXTURES_DIR / "questions_small.json"
+
+
+@pytest.fixture
+def engine(monkeypatch: pytest.MonkeyPatch) -> Engine:
+    """Create an in-memory database and make the app use it."""
+    # StaticPool keeps one shared connection, so the in-memory database
+    # survives between sessions and threads during a test.
+    test_engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    SQLModel.metadata.create_all(test_engine)
+    monkeypatch.setattr(database, "engine", test_engine)
+    return test_engine
+
+
+@pytest.fixture
+def session(engine: Engine) -> Iterator[Session]:
+    """A database session on the test database."""
+    with Session(engine) as db_session:
+        yield db_session
+
+
+@pytest.fixture
+def client(engine: Engine, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
+    """A test client running the whole app with the small question file."""
+    monkeypatch.setattr(config, "QUESTIONS_FILE", SMALL_FILE)
+    # Using `with` runs the lifespan (table creation + seeding) and keeps a
+    # single event loop alive, which background room tasks need.
+    with TestClient(app) as test_client:
+        yield test_client
