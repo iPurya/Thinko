@@ -50,3 +50,22 @@ def client(engine: Engine, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
     # single event loop alive, which background room tasks need.
     with TestClient(app) as test_client:
         yield test_client
+
+
+# --- Helpers ----------------------------------------------------------------
+
+
+def register(client: TestClient, username: str, password: str = "pass1234") -> None:
+    """Register (and therefore log in) a user."""
+    response = client.post(
+        "/register",
+        data={"username": username, "password": password, "confirm": password},
+        follow_redirects=False,
+    )
+    assert response.status_code == 303, response.text
+
+
+def login_as_guest(client: TestClient, nickname: str) -> None:
+    """Continue as a guest with the given nickname."""
+    response = client.post("/guest", data={"nickname": nickname}, follow_redirects=False)
+    assert response.status_code == 303, response.text
