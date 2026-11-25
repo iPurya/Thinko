@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<section class="grid items-center gap-10 pt-8 lg:grid-cols-2 lg:pt-16">
+  {# Left: the pitch #}
+  <div class="fade-up">
+    <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-violet-200">
+      <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+      Live multiplayer quizzes
+    </p>
+    <h1 class="text-5xl font-black leading-tight tracking-tight sm:text-6xl">
+      Think fast.<br><span class="text-gradient">Answer faster.</span>
+    </h1>
+    <p class="mt-5 max-w-md text-lg text-violet-100/80">
+      Create a room, invite your friends and race through questions together.
+      The quicker your correct answer, the more points you earn.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/register" class="btn-primary">Register</a>
+      <a href="/login" class="btn-ghost">Log in</a>
+    </div>
+  </div>
+
+  {# Right: play as guest #}
+  <div class="glass fade-up p-8" style="animation-delay: 120ms">
+    <h2 class="text-2xl font-extrabold">Jump right in</h2>
+    <p class="mt-1 text-violet-100/70">Play as a guest — just pick a nickname.</p>
+
+    <form method="post" action="/guest" class="mt-6 space-y-4">
+      <label class="block">
+        <span class="text-sm font-semibold text-violet-100/80">Nickname</span>
+        <input name="nickname" value="{{ nickname or '' }}" maxlength="20" required
+               placeholder="e.g. QuizMaster" class="input mt-1">
+      </label>
+      {% if guest_error %}<p class="form-error">{{ guest_error }}</p>{% endif %}
+      <button type="submit" class="btn-primary w-full">Continue as guest</button>
+    </form>
+
+    <div class="mt-8 grid grid-cols-4 gap-2" aria-hidden="true">
+      <div class="tile-red mini-tile">▲</div>
+      <div class="tile-blue mini-tile">◆</div>
+      <div class="tile-yellow mini-tile">●</div>
+      <div class="tile-green mini-tile">■</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

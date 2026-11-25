@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+
+{% block content %}
+<div class="glass fade-up mx-auto mt-10 max-w-md p-8">
+  <h1 class="text-3xl font-black">Welcome back</h1>
+  <p class="mt-1 text-violet-100/70">Log in to keep collecting points.</p>
+
+  <form method="post" action="/login" class="mt-6 space-y-4">
+    <label class="block">
+      <span class="text-sm font-semibold text-violet-100/80">Username</span>
+      <input name="username" value="{{ username or '' }}" required autofocus class="input mt-1">
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold text-violet-100/80">Password</span>
+      <input name="password" type="password" required class="input mt-1">
+    </label>
+    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+    <button type="submit" class="btn-primary w-full">Log in</button>
+  </form>
+
+  <p class="mt-6 text-center text-sm text-violet-100/70">
+    New here? <a href="/register" class="font-semibold text-white underline">Create an account</a>
+    or <a href="/" class="font-semibold text-white underline">play as guest</a>.
+  </p>
+</div>
+{% endblock %}

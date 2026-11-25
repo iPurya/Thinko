@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="glass fade-up mx-auto mt-10 max-w-md p-8">
+  <h1 class="text-3xl font-black">Create an account</h1>
+  <p class="mt-1 text-violet-100/70">Your scores will be saved on the leaderboard.</p>
+
+  <form method="post" action="/register" class="mt-6 space-y-4">
+    <label class="block">
+      <span class="text-sm font-semibold text-violet-100/80">Username</span>
+      <input name="username" value="{{ username or '' }}" maxlength="20" required autofocus
+             class="input mt-1" placeholder="letters, digits, underscore">
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold text-violet-100/80">Password</span>
+      <input name="password" type="password" required class="input mt-1" placeholder="at least 4 characters">
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold text-violet-100/80">Confirm password</span>
+      <input name="confirm" type="password" required class="input mt-1">
+    </label>
+    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+    <button type="submit" class="btn-primary w-full">Register</button>
+  </form>
+
+  <p class="mt-6 text-center text-sm text-violet-100/70">
+    Already have an account? <a href="/login" class="font-semibold text-white underline">Log in</a>
+  </p>
+</div>
+{% endblock %}
