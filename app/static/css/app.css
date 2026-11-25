@@ -1,0 +1,148 @@
+/*
+ * QuizRush custom styles.
+ * Tailwind utility classes do most of the work in the templates; this file
+ * holds the few reusable components (buttons, cards, answer tiles) and the
+ * animations, so the templates stay short and readable.
+ */
+
+:root {
+  --bg-1: #1e1048;
+  --bg-2: #3b0f6b;
+  --accent-1: #a78bfa;
+  --accent-2: #f472b6;
+  --tile-red: #ef4444;
+  --tile-blue: #3b82f6;
+  --tile-yellow: #f59e0b;
+  --tile-green: #10b981;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: radial-gradient(circle at 20% 0%, var(--bg-2), var(--bg-1) 55%, #0c0624);
+  background-attachment: fixed;
+}
+
+/* Soft glowing circles behind the content. */
+.bg-orbs::before,
+.bg-orbs::after {
+  content: "";
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-orbs::before { width: 420px; height: 420px; background: #7c3aed; top: -120px; right: -80px; }
+.bg-orbs::after { width: 360px; height: 360px; background: #db2777; bottom: -140px; left: -100px; }
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --- Cards ---------------------------------------------------------------- */
+
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* --- Buttons, links and inputs --------------------------------------------- */
+
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.9rem;
+  font-weight: 800;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(236, 72, 153, 0.45); }
+.btn-ghost { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+.btn-primary:disabled,
+.btn-ghost[aria-disabled="true"] { opacity: 0.4; pointer-events: none; transform: none; box-shadow: none; }
+
+.nav-link { padding: 0.4rem 0.75rem; border-radius: 0.6rem; font-weight: 600; color: rgba(237, 233, 254, 0.85); cursor: pointer; }
+.nav-link:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+.input,
+.select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.8rem;
+  background: rgba(15, 8, 40, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input::placeholder { color: rgba(221, 214, 254, 0.4); }
+.input:focus,
+.select:focus { border-color: var(--accent-1); box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3); }
+.select option { background: #1e1048; }
+
+.form-error {
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.7rem;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fecaca;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.badge-guest {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde68a;
+}
+
+/* --- Answer tiles (shared by the landing page and the game) --------------- */
+
+.tile-red { background: var(--tile-red); }
+.tile-blue { background: var(--tile-blue); }
+.tile-yellow { background: var(--tile-yellow); }
+.tile-green { background: var(--tile-green); }
+
+.mini-tile {
+  display: grid;
+  place-items: center;
+  height: 3.5rem;
+  border-radius: 0.8rem;
+  font-size: 1.4rem;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* --- Animations ------------------------------------------------------------ */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.45s ease both; }
+
+/* Respect users who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

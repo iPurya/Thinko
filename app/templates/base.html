@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}QuizRush{% endblock %} · QuizRush</title>
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+
+  {# Font #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  {# Tailwind CSS: utility classes are compiled in the browser, no build step needed #}
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  {# htmx: lets HTML elements talk to the server; the ws extension adds WebSockets #}
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/htmx-ext-ws@2.0.4/dist/ws.min.js"></script>
+  {# Alpine.js: tiny bits of client-side behaviour (modals, countdowns) #}
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js"></script>
+
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="min-h-screen text-white antialiased">
+  <div class="bg-orbs" aria-hidden="true"></div>
+
+  <header class="relative z-10">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="{{ '/lobby' if player else '/' }}" class="flex items-center gap-2 text-xl font-black tracking-tight">
+        <img src="/static/img/logo.svg" alt="" class="h-8 w-8">
+        <span>Quiz<span class="text-gradient">Rush</span></span>
+      </a>
+
+      <div class="flex items-center gap-2 text-sm sm:gap-4">
+        <a href="/leaderboard" class="nav-link">Leaderboard</a>
+        {% if player %}
+          <a href="/lobby" class="nav-link">Lobby</a>
+          <span class="hidden items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 font-semibold sm:flex">
+            {{ player.name }}
+            {% if player.is_guest %}<span class="badge-guest">Guest</span>{% endif %}
+          </span>
+          <form method="post" action="/logout">
+            <button class="nav-link" type="submit">Log out</button>
+          </form>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
