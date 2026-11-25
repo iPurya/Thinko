@@ -64,5 +64,71 @@
       {"text": "What is the capital of Egypt?", "options": ["Alexandria", "Giza", "Cairo", "Luxor"], "answer": 2},
       {"text": "What is the largest country in South America by area?", "options": ["Brazil", "Argentina", "Peru", "Colombia"], "answer": 0}
     ]
+  },
+  {
+    "name": "History",
+    "description": "Events and people that shaped the world",
+    "emoji": "📜",
+    "questions": [
+      {"text": "Which ancient civilization built the pyramids of Giza?", "options": ["Romans", "Greeks", "Egyptians", "Persians"], "answer": 2},
+      {"text": "In which year did World War II end?", "options": ["1918", "1945", "1939", "1950"], "answer": 1},
+      {"text": "Who was the first person to walk on the Moon?", "options": ["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "John Glenn"], "answer": 0},
+      {"text": "In which year did the Titanic sink?", "options": ["1905", "1920", "1898", "1912"], "answer": 3},
+      {"text": "Julius Caesar was a leader of which ancient state?", "options": ["Ancient Greece", "Ancient Rome", "Ancient Egypt", "Persian Empire"], "answer": 1},
+      {"text": "Who introduced printing with movable metal type in Europe around 1440?", "options": ["Johannes Gutenberg", "Isaac Newton", "Galileo Galilei", "Martin Luther"], "answer": 0},
+      {"text": "Which wall fell in 1989?", "options": ["Great Wall of China", "Hadrian's Wall", "Berlin Wall", "Western Wall"], "answer": 2},
+      {"text": "Who was the first President of the United States?", "options": ["Abraham Lincoln", "Thomas Jefferson", "John Adams", "George Washington"], "answer": 3},
+      {"text": "In which country did the Industrial Revolution begin?", "options": ["France", "Great Britain", "Germany", "United States"], "answer": 1},
+      {"text": "Which explorer reached the Americas in 1492?", "options": ["Christopher Columbus", "Vasco da Gama", "Ferdinand Magellan", "James Cook"], "answer": 0},
+      {"text": "Which ancient wonder stood in the city of Alexandria?", "options": ["Hanging Gardens", "Colossus of Rhodes", "Lighthouse of Alexandria", "Temple of Artemis"], "answer": 2},
+      {"text": "Who was known as the \"Maid of Orleans\"?", "options": ["Marie Curie", "Catherine the Great", "Queen Elizabeth I", "Joan of Arc"], "answer": 3},
+      {"text": "In which year did World War I begin?", "options": ["1914", "1910", "1918", "1923"], "answer": 0},
+      {"text": "Which civilization built Machu Picchu?", "options": ["Aztec", "Inca", "Maya", "Olmec"], "answer": 1},
+      {"text": "Who was the first woman to win a Nobel Prize?", "options": ["Rosalind Franklin", "Ada Lovelace", "Florence Nightingale", "Marie Curie"], "answer": 3}
+    ]
+  },
+  {
+    "name": "Technology",
+    "description": "Computers, the internet and programming",
+    "emoji": "💻",
+    "questions": [
+      {"text": "What does \"CPU\" stand for?", "options": ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Power Unit"], "answer": 0},
+      {"text": "What does \"HTML\" stand for?", "options": ["High Transfer Machine Language", "Hyperlink Text Management Language", "HyperText Markup Language", "Home Tool Markup Language"], "answer": 2},
+      {"text": "Who created the Python programming language?", "options": ["James Gosling", "Guido van Rossum", "Dennis Ritchie", "Bjarne Stroustrup"], "answer": 1},
+      {"text": "How many bits are in one byte?", "options": ["4", "16", "10", "8"], "answer": 3},
+      {"text": "Which number system uses only the digits 0 and 1?", "options": ["Decimal", "Hexadecimal", "Binary", "Octal"], "answer": 2},
+      {"text": "What does \"URL\" stand for?", "options": ["Uniform Resource Locator", "Universal Routing Link", "United Resource Line", "User Request Locator"], "answer": 0},
+      {"text": "Which language is mainly used to style web pages?", "options": ["JavaScript", "CSS", "Python", "SQL"], "answer": 1},
+      {"text": "What does \"RAM\" stand for?", "options": ["Read Access Memory", "Rapid Action Module", "Run All Memory", "Random Access Memory"], "answer": 3},
+      {"text": "Which company makes the iPhone?", "options": ["Samsung", "Google", "Apple", "Microsoft"], "answer": 2},
+      {"text": "What does \"SQL\" stand for?", "options": ["Structured Query Language", "Simple Question Language", "System Quality Logic", "Sequential Query List"], "answer": 0},
+      {"text": "Who co-founded Microsoft together with Paul Allen?", "options": ["Steve Jobs", "Bill Gates", "Mark Zuckerberg", "Larry Page"], "answer": 1},
+      {"text": "Which protocol secures websites that show a padlock in the address bar?", "options": ["FTP", "SMTP", "HTTP", "HTTPS"], "answer": 3},
+      {"text": "Which operating system kernel was created by Linus Torvalds?", "options": ["Linux", "Unix", "Minix", "Windows NT"], "answer": 0},
+      {"text": "Which data structure follows the \"first in, first out\" rule?", "options": ["Stack", "Tree", "Queue", "Graph"], "answer": 2},
+      {"text": "What does \"AI\" stand for in computer science?", "options": ["Automated Internet", "Advanced Interface", "Algorithmic Input", "Artificial Intelligence"], "answer": 3}
+    ]
+  },
+  {
+    "name": "Sports",
+    "description": "Games, rules and famous competitions",
+    "emoji": "⚽",
+    "questions": [
+      {"text": "How many players does a soccer team have on the field?", "options": ["9", "10", "11", "12"], "answer": 2},
+      {"text": "In which sport is the term \"slam dunk\" used?", "options": ["Basketball", "Tennis", "Volleyball", "Baseball"], "answer": 0},
+      {"text": "How often are the Summer Olympic Games normally held?", "options": ["Every 2 years", "Every 4 years", "Every 3 years", "Every 5 years"], "answer": 1},
+      {"text": "In tennis, what is a score of zero called?", "options": ["Nil", "Zero", "Duck", "Love"], "answer": 3},
+      {"text": "Which country hosted the first FIFA World Cup in 1930?", "options": ["Brazil", "Italy", "Uruguay", "England"], "answer": 2},
+      {"text": "How many rings are on the Olympic flag?", "options": ["5", "4", "6", "7"], "answer": 0},
+      {"text": "In which game can you win with a \"checkmate\"?", "options": ["Poker", "Chess", "Golf", "Fencing"], "answer": 1},
+      {"text": "How many points is a touchdown worth in American football?", "options": ["3", "7", "2", "6"], "answer": 3},
+      {"text": "What is the maximum score in a single game of ten-pin bowling?", "options": ["200", "250", "300", "350"], "answer": 2},
+      {"text": "Which sport uses a shuttlecock?", "options": ["Badminton", "Squash", "Table tennis", "Cricket"], "answer": 0},
+      {"text": "About how long is a marathon?", "options": ["21.1 km", "42.2 km", "50 km", "30 km"], "answer": 1},
+      {"text": "In which sport do players hit a puck?", "options": ["Polo", "Lacrosse", "Curling", "Ice hockey"], "answer": 3},
+      {"text": "How many holes are played in a standard round of golf?", "options": ["9", "12", "18", "24"], "answer": 2},
+      {"text": "In which country was the martial art of judo created?", "options": ["Japan", "China", "Korea", "Thailand"], "answer": 0},
+      {"text": "In basketball, how many points is a shot from beyond the three-point line worth?", "options": ["2", "3", "1", "4"], "answer": 1}
+    ]
   }
 ]
