@@ -1,0 +1,68 @@
+[
+  {
+    "name": "General Knowledge",
+    "description": "Everyday facts everyone should know",
+    "emoji": "🧠",
+    "questions": [
+      {"text": "How many days are in a leap year?", "options": ["365", "366", "364", "360"], "answer": 1},
+      {"text": "How many sides does a hexagon have?", "options": ["5", "8", "6", "7"], "answer": 2},
+      {"text": "What is the largest ocean on Earth?", "options": ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"], "answer": 0},
+      {"text": "Which color do you get by mixing blue and yellow?", "options": ["Purple", "Orange", "Brown", "Green"], "answer": 3},
+      {"text": "How many minutes are in one hour?", "options": ["100", "60", "30", "90"], "answer": 1},
+      {"text": "What is the freezing point of water in degrees Celsius?", "options": ["0", "32", "100", "-10"], "answer": 0},
+      {"text": "Which instrument has 88 keys in its standard form?", "options": ["Guitar", "Violin", "Piano", "Flute"], "answer": 2},
+      {"text": "How many continents are there on Earth?", "options": ["5", "6", "8", "7"], "answer": 3},
+      {"text": "Which animal is known as the \"King of the Jungle\"?", "options": ["Tiger", "Lion", "Elephant", "Gorilla"], "answer": 1},
+      {"text": "Which word is the opposite of \"ancient\"?", "options": ["Old", "Historic", "Modern", "Classic"], "answer": 2},
+      {"text": "Which shape has exactly three sides?", "options": ["Triangle", "Square", "Circle", "Pentagon"], "answer": 0},
+      {"text": "How many legs does a spider have?", "options": ["6", "10", "12", "8"], "answer": 3},
+      {"text": "Which is the tallest animal in the world?", "options": ["Elephant", "Giraffe", "Horse", "Camel"], "answer": 1},
+      {"text": "What is the main language spoken in Brazil?", "options": ["Spanish", "English", "Portuguese", "French"], "answer": 2},
+      {"text": "Who painted the Mona Lisa?", "options": ["Leonardo da Vinci", "Michelangelo", "Raphael", "Vincent van Gogh"], "answer": 0}
+    ]
+  },
+  {
+    "name": "Science",
+    "description": "Physics, chemistry, biology and space",
+    "emoji": "🔬",
+    "questions": [
+      {"text": "What is the chemical formula for water?", "options": ["H2O", "CO2", "O2", "NaCl"], "answer": 0},
+      {"text": "What is the closest star to Earth?", "options": ["Polaris", "Sirius", "The Sun", "Alpha Centauri A"], "answer": 2},
+      {"text": "How many bones are in the adult human body?", "options": ["186", "206", "226", "256"], "answer": 1},
+      {"text": "Which planet is the largest in our solar system?", "options": ["Saturn", "Neptune", "Earth", "Jupiter"], "answer": 3},
+      {"text": "Which part of a plant cell carries out photosynthesis?", "options": ["Nucleus", "Mitochondria", "Chloroplast", "Cell wall"], "answer": 2},
+      {"text": "What is the hardest natural substance?", "options": ["Gold", "Iron", "Diamond", "Quartz"], "answer": 2},
+      {"text": "Which force pulls objects toward the center of the Earth?", "options": ["Magnetism", "Gravity", "Friction", "Tension"], "answer": 1},
+      {"text": "What is the boiling point of water at sea level in degrees Celsius?", "options": ["90", "100", "110", "120"], "answer": 1},
+      {"text": "Which gas makes up most of Earth's atmosphere?", "options": ["Oxygen", "Carbon dioxide", "Argon", "Nitrogen"], "answer": 3},
+      {"text": "Which organ pumps blood through the human body?", "options": ["Heart", "Lungs", "Liver", "Kidneys"], "answer": 0},
+      {"text": "Approximately how fast does light travel in kilometers per second?", "options": ["3,000", "30,000", "300,000", "3,000,000"], "answer": 2},
+      {"text": "Which planet is closest to the Sun?", "options": ["Venus", "Mercury", "Mars", "Earth"], "answer": 1},
+      {"text": "What is the chemical symbol for sodium?", "options": ["So", "Sd", "S", "Na"], "answer": 3},
+      {"text": "What type of animal is a dolphin?", "options": ["Mammal", "Fish", "Reptile", "Amphibian"], "answer": 0},
+      {"text": "Which vitamin does the human body produce when skin is exposed to sunlight?", "options": ["Vitamin A", "Vitamin C", "Vitamin B12", "Vitamin D"], "answer": 3}
+    ]
+  },
+  {
+    "name": "Geography",
+    "description": "Countries, capitals, rivers and mountains",
+    "emoji": "🌍",
+    "questions": [
+      {"text": "What is the capital of Australia?", "options": ["Sydney", "Canberra", "Melbourne", "Perth"], "answer": 1},
+      {"text": "Which is the longest river in Africa?", "options": ["Congo", "Niger", "Nile", "Zambezi"], "answer": 2},
+      {"text": "In which mountain range is Mount Everest located?", "options": ["Himalayas", "Andes", "Alps", "Rocky Mountains"], "answer": 0},
+      {"text": "What is the capital of Japan?", "options": ["Kyoto", "Osaka", "Seoul", "Tokyo"], "answer": 3},
+      {"text": "Which country has the largest land area?", "options": ["Canada", "China", "Russia", "United States"], "answer": 2},
+      {"text": "What is the largest hot desert in the world?", "options": ["Sahara", "Gobi", "Kalahari", "Arabian"], "answer": 0},
+      {"text": "On which continent is Egypt mainly located?", "options": ["Asia", "Africa", "Europe", "South America"], "answer": 1},
+      {"text": "What is the capital of Canada?", "options": ["Toronto", "Vancouver", "Montreal", "Ottawa"], "answer": 3},
+      {"text": "In which country is the city of Rome?", "options": ["Spain", "Italy", "Greece", "France"], "answer": 1},
+      {"text": "Which ocean lies between Africa and Australia?", "options": ["Indian Ocean", "Atlantic Ocean", "Pacific Ocean", "Arctic Ocean"], "answer": 0},
+      {"text": "What is the smallest country in the world by area?", "options": ["Monaco", "Malta", "Vatican City", "San Marino"], "answer": 2},
+      {"text": "In which city is the Eiffel Tower?", "options": ["London", "Berlin", "Madrid", "Paris"], "answer": 3},
+      {"text": "Which river flows through London?", "options": ["Seine", "Thames", "Danube", "Rhine"], "answer": 1},
+      {"text": "What is the capital of Egypt?", "options": ["Alexandria", "Giza", "Cairo", "Luxor"], "answer": 2},
+      {"text": "What is the largest country in South America by area?", "options": ["Brazil", "Argentina", "Peru", "Colombia"], "answer": 0}
+    ]
+  }
+]
