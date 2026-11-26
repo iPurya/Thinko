@@ -12,7 +12,7 @@ from sqlmodel import Session
 from starlette.middleware.sessions import SessionMiddleware
 
 from app import config, database
-from app.routers import auth_routes, lobby_routes
+from app.routers import auth_routes, lobby_routes, room_routes
 from app.seed import seed_questions
 
 
@@ -36,3 +36,4 @@ app.mount("/static", StaticFiles(directory=config.BASE_DIR / "app" / "static"), 
 # Feature routers.
 app.include_router(auth_routes.router)
 app.include_router(lobby_routes.router)
+app.include_router(room_routes.router)
