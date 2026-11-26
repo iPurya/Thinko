@@ -85,3 +85,28 @@ def login_as_guest(client: TestClient, nickname: str) -> None:
     """Continue as a guest with the given nickname."""
     response = client.post("/guest", data={"nickname": nickname}, follow_redirects=False)
     assert response.status_code == 303, response.text
+
+
+def create_room(client: TestClient, name: str = "Test Room", login: bool = True) -> str:
+    """Create a mixed, 5-question, 10-second room and return its code.
+
+    When `login` is True, the client first becomes the guest "Sara".
+    """
+    if login:
+        login_as_guest(client, "Sara")
+    response = client.post(
+        "/rooms",
+        data={"name": name, "category_id": "mixed", "question_count": "5", "seconds": "10"},
+        follow_redirects=False,
+    )
+    assert response.status_code == 303, response.text
+    return response.headers["location"].rsplit("/", 1)[-1]
+
+
+def receive_until(ws, needle: str, limit: int = 20) -> str:
+    """Read WebSocket messages until one contains `needle`; return that message."""
+    for _ in range(limit):
+        message = ws.receive_text()
+        if needle in message:
+            return message
+    raise AssertionError(f"{needle!r} not received in {limit} messages")
