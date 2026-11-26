@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Lobby{% endblock %}
+
+{% block content %}
+{# `open` controls the "create room" modal. It starts open if the form had an error. #}
+<div x-data="{ open: {{ 'true' if error else 'false' }} }" @keydown.escape.window="open = false">
+
+  <section class="fade-up flex flex-col gap-4 pt-6 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h1 class="text-4xl font-black tracking-tight">Game lobby</h1>
+      <p class="mt-1 text-violet-100/70">Join a room or create your own. The list updates by itself.</p>
+    </div>
+    <button type="button" class="btn-primary" @click="open = true">＋ Create room</button>
+  </section>
+
+  {# The room list is refreshed by htmx every few seconds. #}
+  <section id="room-list" class="mt-8"
+           hx-get="/lobby/rooms"
+           hx-trigger="every {{ config.LOBBY_REFRESH_SECONDS }}s"
+           hx-swap="innerHTML">
+    {% include "partials/room_list.html" %}
+  </section>
+
+  {# Create-room modal #}
+  <div x-show="open" x-transition.opacity x-cloak
+       class="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="glass w-full max-w-lg p-8" @click.outside="open = false">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-extrabold">Create a room</h2>
+        <button type="button" class="nav-link text-xl" @click="open = false" aria-label="Close">✕</button>
+      </div>
+
+      <form method="post" action="/rooms" class="mt-6 space-y-4">
+        <label class="block">
+          <span class="text-sm font-semibold text-violet-100/80">Room name</span>
+          <input name="name" value="{{ form.name or '' }}" maxlength="40" required
+                 placeholder="e.g. Friday Night Quiz" class="input mt-1">
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-semibold text-violet-100/80">Category</span>
+          <select name="category_id" class="select mt-1">
+            <option value="mixed">🎲 Mixed (all categories)</option>
+            {% for category in categories %}
+              <option value="{{ category.id }}" {% if form.category_id == category.id|string %}selected{% endif %}>
+                {{ category.emoji }} {{ category.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <div class="grid grid-cols-2 gap-4">
+          <label class="block">
+            <span class="text-sm font-semibold text-violet-100/80">Questions</span>
+            <select name="question_count" class="select mt-1">
+              {% for n in config.QUESTION_COUNT_CHOICES %}
+                <option value="{{ n }}" {% if form.question_count == n|string %}selected{% endif %}>{{ n }} questions</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold text-violet-100/80">Time per question</span>
+            <select name="seconds" class="select mt-1">
+              {% for s in config.SECONDS_CHOICES %}
+                <option value="{{ s }}" {% if form.seconds == s|string %}selected{% endif %}>{{ s }} seconds</option>
+              {% endfor %}
+            </select>
+          </label>
+        </div>
+
+        {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+        <button type="submit" class="btn-primary w-full">Create and enter</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
