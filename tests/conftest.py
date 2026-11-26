@@ -36,7 +36,7 @@ def clear_rooms() -> Iterator[None]:
 
 
 @pytest.fixture
-def engine(monkeypatch: pytest.MonkeyPatch) -> Engine:
+def engine(monkeypatch: pytest.MonkeyPatch) -> Iterator[Engine]:
     """Create an in-memory database and make the app use it."""
     # StaticPool keeps one shared connection, so the in-memory database
     # survives between sessions and threads during a test.
@@ -47,7 +47,8 @@ def engine(monkeypatch: pytest.MonkeyPatch) -> Engine:
     )
     SQLModel.metadata.create_all(test_engine)
     monkeypatch.setattr(database, "engine", test_engine)
-    return test_engine
+    yield test_engine
+    test_engine.dispose()  # close the connection when the test is done
 
 
 @pytest.fixture
