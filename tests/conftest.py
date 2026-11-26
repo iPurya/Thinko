@@ -21,6 +21,21 @@ SMALL_FILE = FIXTURES_DIR / "questions_small.json"
 
 
 @pytest.fixture
+def anyio_backend() -> str:
+    """Run `@pytest.mark.anyio` tests on asyncio (what FastAPI uses)."""
+    return "asyncio"
+
+
+@pytest.fixture(autouse=True)
+def clear_rooms() -> Iterator[None]:
+    """Make sure no room leaks from one test into the next."""
+    yield
+    from app.rooms import manager
+
+    manager.rooms.clear()
+
+
+@pytest.fixture
 def engine(monkeypatch: pytest.MonkeyPatch) -> Engine:
     """Create an in-memory database and make the app use it."""
     # StaticPool keeps one shared connection, so the in-memory database
