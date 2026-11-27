@@ -32,6 +32,13 @@ def clear_rooms() -> Iterator[None]:
     yield
     from app.rooms import manager
 
+    # Stop background tasks of rooms that are still alive, then forget them.
+    for room in manager.rooms.values():
+        for task in (room.game_task, room.cleanup_task):
+            if task is not None and not task.done():
+                loop = task.get_loop()
+                if not loop.is_closed():
+                    loop.call_soon_threadsafe(task.cancel)
     manager.rooms.clear()
 
 
