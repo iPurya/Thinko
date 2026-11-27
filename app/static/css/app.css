@@ -311,3 +311,11 @@ body {
 .podium-2 { height: 6.5rem; background: linear-gradient(180deg, #cbd5e1, #64748b); }
 .podium-3 { height: 5rem; background: linear-gradient(180deg, #fb923c, #9a3412); }
 @media (min-width: 640px) { .podium-step { width: 8rem; } }
+
+/* --- Leaderboard ------------------------------------------------------------- */
+
+.leaderboard th { padding: 1rem 1.25rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(221, 214, 254, 0.6); background: rgba(255, 255, 255, 0.04); }
+.leaderboard td { padding: 0.9rem 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.leaderboard tbody tr { transition: background 0.15s ease; }
+.leaderboard tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+.leaderboard tr.is-me { background: rgba(167, 139, 250, 0.18); }

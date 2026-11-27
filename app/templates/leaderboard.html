@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+
+{% block content %}
+{% set medals = ["🥇", "🥈", "🥉"] %}
+<section class="fade-up pt-6">
+  <h1 class="text-4xl font-black tracking-tight">Leaderboard</h1>
+  <p class="mt-1 text-violet-100/70">The top registered players of all time.</p>
+</section>
+
+<div class="glass fade-up mt-8 overflow-hidden" style="animation-delay: 100ms">
+  {% if users %}
+    <table class="leaderboard w-full text-left">
+      <thead>
+        <tr>
+          <th class="w-16 text-center">#</th>
+          <th>Player</th>
+          <th class="text-right">Score</th>
+          <th class="hidden text-right sm:table-cell">Games</th>
+          <th class="text-right">Wins</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+          <tr class="{% if player and player.user_id == user.id %}is-me{% endif %}">
+            <td class="text-center text-xl font-black">{{ medals[loop.index0] if loop.index0 < 3 else loop.index }}</td>
+            <td class="font-bold">{{ user.username }}</td>
+            <td class="text-right font-black">{{ user.total_score }}</td>
+            <td class="hidden text-right sm:table-cell">{{ user.games_played }}</td>
+            <td class="text-right">{{ user.wins }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="grid place-items-center px-6 py-16 text-center">
+      <div class="text-5xl">🏆</div>
+      <p class="mt-4 text-xl font-bold">No games played yet.</p>
+      <p class="mt-1 text-violet-100/70">Register and finish a game to claim the first spot.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
