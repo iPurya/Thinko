@@ -9,7 +9,7 @@ from sqlmodel import Session
 from app import database
 from app.auth import get_current_player
 from app.database import SessionDep
-from app.game import broadcast_lobby_state, handle_message, render
+from app.game import broadcast_lobby_state, handle_message, render, send_current_stage
 from app.rooms import JoinError, manager
 from app.templating import templates
 
@@ -60,6 +60,8 @@ async def room_socket(websocket: WebSocket, code: str):
         return
 
     await broadcast_lobby_state(room)
+    # If a game is running (for example after a page refresh), catch up.
+    await send_current_stage(room, player)
 
     try:
         # Wait for messages (button clicks) until the player disconnects.
