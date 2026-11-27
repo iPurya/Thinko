@@ -1,0 +1,48 @@
+{# Final results: a podium for the top three and the full ranking. #}
+{% set medals = ["🥇", "🥈", "🥉"] %}
+<div id="stage" hx-swap-oob="true" data-stage="podium">
+  <div class="glass fade-up p-6 text-center sm:p-10">
+    <h2 class="text-4xl font-black">🏆 Final results</h2>
+
+    {# Podium order on screen: 2nd, 1st, 3rd. #}
+    <div class="mt-10 flex items-end justify-center gap-3 sm:gap-5">
+      {% for place in [1, 0, 2] %}
+        {% if ranking|length > place %}
+          {% set p = ranking[place] %}
+          <div class="podium-column" style="animation-delay: {{ [300, 600, 0][place] }}ms">
+            <div class="text-3xl">{{ medals[place] }}</div>
+            <div class="mt-1 max-w-28 truncate font-extrabold">{{ p.name }}</div>
+            <div class="text-sm text-violet-100/70">{{ p.score }} pts</div>
+            <div class="podium-step podium-{{ place + 1 }}">{{ place + 1 }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <ol class="mx-auto mt-10 max-w-md space-y-2 text-left">
+      {% for p in ranking %}
+        <li class="player-row {% if p.id == player.id %}is-me{% endif %}">
+          <span class="w-6 text-center font-black">{{ loop.index }}</span>
+          <span class="min-w-0 flex-1 truncate font-semibold">{{ p.name }}</span>
+          {% if p.is_guest %}<span class="badge-guest">Guest</span>{% endif %}
+          <span class="font-black">{{ p.score }}</span>
+        </li>
+      {% endfor %}
+    </ol>
+
+    {% if player.is_guest %}
+      <p class="mt-6 text-sm text-violet-100/60">Guest scores are not saved. <a href="/register" class="underline">Register</a> to appear on the leaderboard.</p>
+    {% endif %}
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      {% if player.id == room.host_id %}
+        <form ws-send>
+          <input type="hidden" name="action" value="play_again">
+          <button type="submit" class="btn-primary">↻ Play again</button>
+        </form>
+      {% endif %}
+      <a href="/leaderboard" class="btn-ghost">Leaderboard</a>
+      <a href="/lobby" class="btn-ghost">Back to lobby</a>
+    </div>
+  </div>
+</div>

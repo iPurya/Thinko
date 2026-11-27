@@ -1,0 +1,49 @@
+{#
+  One question with four answer tiles.
+  Each tile is a tiny form with `ws-send`: clicking it sends
+  {"action": "answer", "choice": N} over the WebSocket.
+  After this player answers, the same template is sent again with the
+  tiles locked.
+#}
+{% set question = room.current_question %}
+{% set answered = player.answer is not none %}
+{% set shapes = ["▲", "◆", "●", "■"] %}
+{% set colors = ["tile-red", "tile-blue", "tile-yellow", "tile-green"] %}
+<div id="stage" hx-swap-oob="true" data-stage="question">
+  <div class="glass fade-up p-6 sm:p-8">
+    <div class="flex items-center justify-between gap-4">
+      <span class="text-sm font-bold uppercase tracking-wide text-violet-100/70">
+        Question {{ room.current_index + 1 }} / {{ room.questions|length }}
+      </span>
+      {# Alpine.js counts down once per second; the server's timer decides. #}
+      <span class="countdown"
+            x-data="{ left: {{ seconds_left|round(0, 'ceil')|int }} }"
+            x-init="const timer = setInterval(() => { if (left > 0) { left-- } else { clearInterval(timer) } }, 1000)"
+            x-text="left + 's'">{{ seconds_left|round(0, 'ceil')|int }}s</span>
+    </div>
+
+    {# Progress bar that shrinks to zero during the remaining time. #}
+    <div class="timebar mt-4"><div class="timebar-fill" style="animation-duration: {{ seconds_left }}s"></div></div>
+
+    <h2 class="question-text mt-6">{{ question.text }}</h2>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-2">
+      {% for option in question.options %}
+        <form ws-send>
+          <input type="hidden" name="action" value="answer">
+          <input type="hidden" name="choice" value="{{ loop.index0 }}">
+          <button type="submit"
+                  class="answer-tile {{ colors[loop.index0] }} {% if answered and player.answer == loop.index0 %}is-chosen{% elif answered %}is-dimmed{% endif %}"
+                  {% if answered %}disabled{% endif %}>
+            <span class="answer-shape">{{ shapes[loop.index0] }}</span>
+            <span class="text-left">{{ option }}</span>
+          </button>
+        </form>
+      {% endfor %}
+    </div>
+
+    {% if answered %}
+      <p class="pop-in mt-6 text-center text-lg font-bold">🔒 Answer locked in — waiting for the others…</p>
+    {% endif %}
+  </div>
+</div>
