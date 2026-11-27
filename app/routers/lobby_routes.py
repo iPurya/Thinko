@@ -70,14 +70,15 @@ async def create_room(
     error = None
     if not 1 <= len(name) <= 40:
         error = "Room name must be 1–40 characters."
-    elif not question_count.isdigit() or int(question_count) not in config.QUESTION_COUNT_CHOICES:
+    # isdecimal() only accepts the digits 0-9 (isdigit() would also accept "²").
+    elif not question_count.isdecimal() or int(question_count) not in config.QUESTION_COUNT_CHOICES:
         error = "Please choose a valid number of questions."
-    elif not seconds.isdigit() or int(seconds) not in config.SECONDS_CHOICES:
+    elif not seconds.isdecimal() or int(seconds) not in config.SECONDS_CHOICES:
         error = "Please choose a valid time per question."
 
     category = None
     if error is None and category_id != MIXED:
-        category = session.get(Category, int(category_id)) if category_id.isdigit() else None
+        category = session.get(Category, int(category_id)) if category_id.isdecimal() else None
         if category is None:
             error = "Please choose a valid category."
 

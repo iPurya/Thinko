@@ -60,6 +60,9 @@ def test_empty_lobby_message(client):
         {"question_count": "999"},
         {"seconds": "3"},
         {"name": "x" * 41},
+        {"question_count": "\u00b2"},
+        {"seconds": "\u00b2"},
+        {"category_id": "\u00b2"},
     ],
 )
 def test_create_room_rejects_tampered_form(client, override):
