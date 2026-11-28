@@ -192,6 +192,7 @@ body {
   background: rgba(255, 255, 255, 0.05);
   animation: fade-up 0.3s ease both;
 }
+.player-row.is-away { opacity: 0.5; }
 .player-row.is-me { background: rgba(167, 139, 250, 0.2); outline: 1px solid rgba(167, 139, 250, 0.4); }
 
 .avatar {

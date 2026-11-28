@@ -5,9 +5,10 @@
   </h2>
   <ul class="mt-3 space-y-2">
     {% for p in room.players.values() %}
-      <li class="player-row {% if p.id == player.id %}is-me{% endif %}">
+      <li class="player-row {% if p.id == player.id %}is-me{% endif %} {% if p.websocket is none %}is-away{% endif %}">
         <span class="avatar">{{ p.name[:1]|upper }}</span>
         <span class="min-w-0 flex-1 truncate font-semibold">{{ p.name }}</span>
+        {% if p.websocket is none %}<span class="text-xs text-violet-100/60">reconnecting…</span>{% endif %}
         {% if p.is_guest %}<span class="badge-guest">Guest</span>{% endif %}
         {% if p.id == room.host_id %}<span title="Host">👑</span>{% endif %}
       </li>
