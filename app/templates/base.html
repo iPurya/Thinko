@@ -31,16 +31,23 @@
         <span>Think<span class="text-gradient">o</span></span>
       </a>
 
-      <div class="flex items-center gap-2 text-sm sm:gap-4">
-        <a href="/leaderboard" class="nav-link">Leaderboard</a>
+      {# On phones the links show only an icon; the text appears from the `sm` breakpoint up. #}
+      <div class="flex items-center gap-1 text-sm sm:gap-3">
+        <a href="/leaderboard" class="nav-link" title="Leaderboard">
+          <span aria-hidden="true">🏆</span><span class="sr-only sm:not-sr-only sm:ml-1.5">Leaderboard</span>
+        </a>
         {% if player %}
-          <a href="/lobby" class="nav-link">Lobby</a>
-          <span class="hidden items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 font-semibold sm:flex">
+          <a href="/lobby" class="nav-link" title="Lobby">
+            <span aria-hidden="true">🏠</span><span class="sr-only sm:not-sr-only sm:ml-1.5">Lobby</span>
+          </a>
+          <span class="hidden items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 font-semibold md:flex">
             {{ player.name }}
             {% if player.is_guest %}<span class="badge-guest">Guest</span>{% endif %}
           </span>
           <form method="post" action="/logout">
-            <button class="nav-link" type="submit">Log out</button>
+            <button class="nav-link" type="submit" title="Log out">
+              <span aria-hidden="true">↪</span><span class="sr-only sm:not-sr-only sm:ml-1.5">Log out</span>
+            </button>
           </form>
         {% endif %}
       </div>

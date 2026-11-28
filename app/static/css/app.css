@@ -320,3 +320,43 @@ body {
 .leaderboard tbody tr { transition: background 0.15s ease; }
 .leaderboard tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
 .leaderboard tr.is-me { background: rgba(167, 139, 250, 0.18); }
+
+/* --- Small screens ----------------------------------------------------------- */
+
+.btn-small { padding: 0.5rem 0.9rem; border-radius: 0.75rem; font-size: 0.9rem; }
+
+/* Hide the empty answer counter so it does not leave a gap. */
+.answer-slot:not(:has(.answer-count)) { display: none; }
+
+/* Answer tiles: on phones the shape sits above a centered label, like a big button. */
+.answer-label { min-width: 0; overflow-wrap: anywhere; }
+.answer-mark { position: absolute; top: 0.45rem; right: 0.6rem; }
+.answer-tile { position: relative; }
+
+@media (max-width: 639px) {
+  .answer-tile {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 6.5rem;
+    padding: 0.75rem 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .answer-shape { font-size: 1.35rem; width: auto; }
+  .room-code { font-size: 0.95rem; letter-spacing: 0.12em; padding: 0.4rem 0.6rem; }
+  .result-banner { font-size: 1.1rem; padding: 0.5rem 1.1rem; }
+  .countdown { font-size: 1.05rem; min-width: 3rem; }
+  .podium-step { width: 5.5rem; }
+  .podium-1 { height: 7rem; }
+  .podium-2 { height: 5rem; }
+  .podium-3 { height: 3.75rem; }
+  .nav-link { padding: 0.45rem 0.6rem; font-size: 1.05rem; }
+  .leaderboard th, .leaderboard td { padding: 0.75rem 0.6rem; }
+}
+
+@media (min-width: 640px) {
+  .answer-label { flex: 1; text-align: left; }
+  .answer-mark { position: static; }
+}
