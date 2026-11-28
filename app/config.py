@@ -12,10 +12,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Used to sign the session cookie. Set a real secret in production.
-SECRET_KEY: str = os.getenv("QUIZRUSH_SECRET_KEY", "dev-secret-change-me")
+SECRET_KEY: str = os.getenv("THINKO_SECRET_KEY", "dev-secret-change-me")
 
 # SQLite database file, created automatically on first start.
-DATABASE_URL: str = os.getenv("QUIZRUSH_DATABASE_URL", "sqlite:///quizrush.db")
+DATABASE_URL: str = os.getenv("THINKO_DATABASE_URL", "sqlite:///thinko.db")
 
 # The question bank that is loaded into the database on first start.
 QUESTIONS_FILE: Path = BASE_DIR / "data" / "questions.json"

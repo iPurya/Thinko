@@ -1,5 +1,5 @@
 [project]
-name = "quizrush"
+name = "thinko"
 version = "0.1.0"
 description = "A small Kahoot-style real-time multiplayer quiz website"
 requires-python = ">=3.14"

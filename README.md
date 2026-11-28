@@ -1,6 +1,7 @@
-# QuizRush
+# Thinko
 
 A small, real-time multiplayer quiz website in the spirit of Kahoot.
+It is planned to be published at **thinko.fun**.
 Players join a room, everyone sees the same question at the same time, and
 faster correct answers earn more points.
 
@@ -46,7 +47,7 @@ uv sync                              # install dependencies
 uv run fastapi dev app/main.py       # start the server
 ```
 
-Open <http://localhost:8000>. The database file `quizrush.db` is created and
+Open <http://localhost:8000>. The database file `thinko.db` is created and
 filled with questions on the first start.
 
 **Playing with phones on the same Wi-Fi:** start the server with

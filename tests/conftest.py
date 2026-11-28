@@ -1,7 +1,7 @@
 """Shared pytest fixtures and helpers.
 
 Every test gets a fresh in-memory SQLite database, so tests never touch the
-real `quizrush.db` file and never affect each other.
+real `thinko.db` file and never affect each other.
 """
 
 from collections.abc import Iterator

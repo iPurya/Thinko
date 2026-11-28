@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="QuizRush", lifespan=lifespan)
+app = FastAPI(title="Thinko", lifespan=lifespan)
 
 # Signed cookie that remembers who the visitor is (user or guest).
 app.add_middleware(SessionMiddleware, secret_key=config.SECRET_KEY, same_site="lax")
