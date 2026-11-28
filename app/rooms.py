@@ -109,8 +109,12 @@ class Room:
         return None
 
     def everyone_answered(self) -> bool:
-        """True when there is at least one player and all of them have answered."""
-        return bool(self.players) and all(p.answer is not None for p in self.players.values())
+        """True when every connected player has answered (and at least one is connected).
+
+        Players who lost their connection are not waited for.
+        """
+        connected = [p for p in self.players.values() if p.websocket is not None]
+        return bool(connected) and all(p.answer is not None for p in connected)
 
 
 def generate_room_code() -> str:
@@ -187,13 +191,32 @@ class RoomManager:
         self._cancel_cleanup(room)
         return player
 
-    def leave(self, room: Room, player_id: str, websocket: WebSocket) -> None:
-        """Remove a player whose connection closed."""
+    def disconnect(self, room: Room, player_id: str, websocket: WebSocket) -> bool:
+        """Mark a player as disconnected, but keep their place for now.
+
+        Leaving and refreshing the page look the same to the server (the
+        connection closes), so the player is only removed later by
+        `remove_if_disconnected`, if they have not come back by then.
+        Returns True if this was the player's current connection.
+        """
         player = room.players.get(player_id)
         # If the player already reconnected on a newer connection, the old
-        # connection closing must not remove them.
+        # connection closing must not affect them.
         if player is None or player.websocket is not websocket:
-            return
+            return False
+
+        player.websocket = None
+
+        # If everyone still connected has answered, end the question now.
+        if room.state == RoomState.QUESTION and room.everyone_answered():
+            room.all_answered.set()
+        return True
+
+    def remove_if_disconnected(self, room: Room, player_id: str) -> bool:
+        """Remove a player who did not come back. Returns True if they were removed."""
+        player = room.players.get(player_id)
+        if player is None or player.websocket is not None:
+            return False  # already gone, or reconnected in time
 
         del room.players[player_id]
 
@@ -202,17 +225,14 @@ class RoomManager:
             remaining = sorted(room.players.values(), key=lambda p: p.joined_at)
             room.host_id = remaining[0].id if remaining else None
 
-        # If the one who left was the last to answer, end the question now.
-        if room.state == RoomState.QUESTION and room.everyone_answered():
-            room.all_answered.set()
-
         if not room.players:
-            self.schedule_cleanup(room)
+            self.delete(room.code)  # nobody left: the room disappears
+        return True
 
     def schedule_cleanup(self, room: Room) -> None:
-        """Delete the room after a short grace period if it is still empty then.
+        """Delete a new room after a short grace period if nobody has joined it.
 
-        The grace period lets a player refresh the page without losing the room.
+        This covers a creator who never arrives in the room they created.
         """
         self._cancel_cleanup(room)
         room.cleanup_task = asyncio.get_running_loop().create_task(self._cleanup_later(room))

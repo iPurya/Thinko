@@ -1,12 +1,13 @@
 """The room page and its WebSocket channel."""
 
+import asyncio
 import json
 
 from fastapi import APIRouter, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlmodel import Session
 
-from app import database
+from app import config, database
 from app.auth import get_current_player
 from app.database import SessionDep
 from app.game import broadcast_lobby_state, handle_message, render, send_current_stage
@@ -76,6 +77,9 @@ async def room_socket(websocket: WebSocket, code: str):
     except WebSocketDisconnect:
         pass
     finally:
-        manager.leave(room, player.id, websocket)
-        if room.players:
-            await broadcast_lobby_state(room)
+        if manager.disconnect(room, player.id, websocket):
+            await broadcast_lobby_state(room)  # others see "reconnecting…"
+            # Give the player a moment to come back, for example after a page refresh.
+            await asyncio.sleep(config.EMPTY_ROOM_GRACE_SECONDS)
+            if manager.remove_if_disconnected(room, player.id) and room.players:
+                await broadcast_lobby_state(room)

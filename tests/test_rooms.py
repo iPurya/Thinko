@@ -59,7 +59,8 @@ async def test_rejoin_replaces_websocket():
     ws1, ws2 = object(), object()
     alice = manager.join(room, person("alice"), ws1)
     manager.join(room, person("alice"), ws2)
-    manager.leave(room, alice.id, ws1)  # the old tab closing must not remove alice
+    # The old tab closing must not disconnect alice.
+    assert manager.disconnect(room, alice.id, ws1) is False
     assert alice.id in room.players
     assert room.players[alice.id].websocket is ws2
 
@@ -69,27 +70,46 @@ async def test_host_handover():
     ws = object()
     alice = manager.join(room, person("alice"), ws)
     bob = manager.join(room, person("bob"), object())
-    manager.leave(room, alice.id, ws)
+    manager.disconnect(room, alice.id, ws)
+    assert room.host_id == alice.id  # still host while she may come back (page refresh)
+    assert manager.remove_if_disconnected(room, alice.id) is True
     assert room.host_id == bob.id
 
 
-async def test_empty_room_is_deleted_after_grace():
+async def test_disconnected_player_stays_until_removed():
     room = make_room()
     ws = object()
     alice = manager.join(room, person("alice"), ws)
-    manager.leave(room, alice.id, ws)
-    await anyio.sleep(0.15)
+    assert manager.disconnect(room, alice.id, ws) is True
+    assert alice.id in room.players and alice.websocket is None
+
+
+async def test_removing_last_player_deletes_room():
+    room = make_room()
+    ws = object()
+    alice = manager.join(room, person("alice"), ws)
+    manager.disconnect(room, alice.id, ws)
+    manager.remove_if_disconnected(room, alice.id)
     assert manager.get(room.code) is None
 
 
-async def test_rejoin_within_grace_keeps_room():
+async def test_reconnected_player_is_not_removed():
     room = make_room()
     ws = object()
     alice = manager.join(room, person("alice"), ws)
-    manager.leave(room, alice.id, ws)
-    manager.join(room, person("alice"), object())
-    await anyio.sleep(0.15)
-    assert manager.get(room.code) is room
+    manager.disconnect(room, alice.id, ws)
+    manager.join(room, person("alice"), object())  # page refresh
+    assert manager.remove_if_disconnected(room, alice.id) is False
+    assert manager.get(room.code) is room and alice.id in room.players
+
+
+async def test_disconnected_player_can_rejoin_running_game():
+    room = make_room()
+    ws = object()
+    alice = manager.join(room, person("alice"), ws)
+    room.state = RoomState.QUESTION
+    manager.disconnect(room, alice.id, ws)
+    assert manager.join(room, person("alice"), object()) is alice
 
 
 async def test_unjoined_new_room_is_deleted():
@@ -106,3 +126,15 @@ async def test_everyone_answered():
     assert not room.everyone_answered()
     bob.answer = 2
     assert room.everyone_answered()
+
+
+async def test_disconnected_players_are_not_waited_for():
+    room = make_room()
+    alice = manager.join(room, person("alice"), object())
+    bob_ws = object()
+    bob = manager.join(room, person("bob"), bob_ws)
+    room.state = RoomState.QUESTION
+    alice.answer = 1
+    manager.disconnect(room, bob.id, bob_ws)
+    assert room.everyone_answered()
+    assert room.all_answered.is_set()

@@ -193,7 +193,40 @@ async def test_last_player_leaving_mid_game_deletes_room(engine):
     await anyio.sleep(0.01)
     assert any('data-stage="question"' in m for m in ws.sent)
 
-    manager.leave(room, alice.id, ws)
-    await anyio.sleep(0.2)
+    manager.disconnect(room, alice.id, ws)
+    manager.remove_if_disconnected(room, alice.id)
+    await anyio.sleep(0.05)
     assert manager.get(room.code) is None
     assert room.game_task.done()
+
+
+def test_refresh_mid_game_keeps_player_and_score(client, monkeypatch):
+    monkeypatch.setattr(config, "EMPTY_ROOM_GRACE_SECONDS", 3)
+    code = create_room(client)
+    room = manager.get(code)
+    with client.websocket_connect(f"/ws/rooms/{code}") as ws:
+        receive_until(ws, 'data-stage="waiting"')
+        ws.send_json({"action": "start"})
+        receive_until(ws, 'data-stage="question"')
+        ws.send_json({"action": "answer", "choice": str(room.current_question.correct)})
+        receive_until(ws, 'data-stage="reveal"')
+    # The first connection is now closed, exactly like a page refresh.
+    score = next(iter(room.players.values())).score
+    with client.websocket_connect(f"/ws/rooms/{code}") as ws:
+        html = receive_until(ws, 'data-stage="')
+        assert 'data-stage="' in html and "already started" not in html
+        assert len(room.players) == 1
+        assert next(iter(room.players.values())).score >= score > 0
+
+
+def test_host_refresh_in_waiting_room_keeps_host_role(client, monkeypatch):
+    monkeypatch.setattr(config, "EMPTY_ROOM_GRACE_SECONDS", 3)
+    code = create_room(client)
+    room = manager.get(code)
+    with client.websocket_connect(f"/ws/rooms/{code}") as host:
+        receive_until(host, 'data-stage="waiting"')
+    host_id = room.host_id
+    login_as_guest(client, "Bob")
+    with client.websocket_connect(f"/ws/rooms/{code}") as bob:
+        receive_until(bob, 'data-stage="waiting"')
+        assert room.host_id == host_id
