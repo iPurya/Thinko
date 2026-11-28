@@ -1,0 +1,29 @@
+# Production setup for Thinko.
+#
+#   docker compose up -d --build
+#
+# Required in .env:  THINKO_SECRET_KEY=<long random string>
+#
+# HTTPS is handled by a separate reverse proxy on the server. The app joins
+# the shared Docker network `web`, where the proxy reaches it as
+# `thinko-app:8000`. Create the network once with:  docker network create web
+
+services:
+  app:
+    build: .
+    container_name: thinko-app
+    restart: unless-stopped
+    environment:
+      - THINKO_SECRET_KEY=${THINKO_SECRET_KEY:?Set THINKO_SECRET_KEY in .env}
+    volumes:
+      - thinko_db:/app/db
+    networks:
+      - web
+
+volumes:
+  thinko_db:
+
+networks:
+  web:
+    external: true
+    name: web
