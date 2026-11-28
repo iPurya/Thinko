@@ -10,6 +10,7 @@ How the real-time part works:
 """
 
 import asyncio
+import logging
 import random
 import time
 
@@ -19,6 +20,8 @@ from app import config, database
 from app.models import Question, User
 from app.rooms import Player, QuizQuestion, Room, RoomState
 from app.templating import templates
+
+logger = logging.getLogger(__name__)
 
 
 def calculate_points(is_correct: bool, elapsed: float, time_limit: float) -> int:
@@ -144,7 +147,11 @@ async def run_game(room: Room) -> None:
 
     # 4) Game over: save the results and show the podium.
     room.state = RoomState.FINISHED
-    save_results(room)
+    try:
+        save_results(room)
+    except Exception:
+        # A database problem must not leave the players stuck: log it and show the podium anyway.
+        logger.exception("Could not save the results of room %s", room.code)
     await broadcast(room, "partials/podium.html", ranking=ranking(room))
     await broadcast(room, "partials/answer_count.html")
 

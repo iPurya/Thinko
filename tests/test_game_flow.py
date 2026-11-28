@@ -246,3 +246,16 @@ def test_new_host_at_podium_can_play_again(client):
             host.close()
             # After the grace period Bob becomes host and gets the "Play again" button.
             assert 'value="play_again"' in receive_until(bob, 'value="play_again"')
+
+
+def test_database_error_at_the_end_still_shows_podium(client, monkeypatch):
+    def broken_save(room):
+        raise RuntimeError("database is locked")
+
+    monkeypatch.setattr("app.game.save_results", broken_save)
+    code = create_room(client)
+    manager.get(code).seconds = 0.1
+    with client.websocket_connect(f"/ws/rooms/{code}") as ws:
+        receive_until(ws, 'data-stage="waiting"')
+        ws.send_json({"action": "start"})
+        receive_until(ws, 'data-stage="podium"')
