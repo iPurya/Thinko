@@ -10,7 +10,7 @@
 {% set shapes = ["▲", "◆", "●", "■"] %}
 {% set colors = ["tile-red", "tile-blue", "tile-yellow", "tile-green"] %}
 <div id="stage" hx-swap-oob="true" data-stage="question">
-  <div class="glass fade-up p-6 sm:p-8">
+  <div class="glass fade-up p-4 sm:p-8">
     <div class="flex items-center justify-between gap-4">
       <span class="text-sm font-bold uppercase tracking-wide text-violet-100/70">
         Question {{ room.current_index + 1 }} / {{ room.questions|length }}
@@ -25,9 +25,9 @@
     {# Progress bar that shrinks to zero during the remaining time. #}
     <div class="timebar mt-4"><div class="timebar-fill" style="animation-duration: {{ seconds_left }}s"></div></div>
 
-    <h2 class="question-text mt-6">{{ question.text }}</h2>
+    <h2 class="question-text mt-4 sm:mt-6">{{ question.text }}</h2>
 
-    <div class="mt-8 grid gap-3 sm:grid-cols-2">
+    <div class="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3">
       {% for option in question.options %}
         <form ws-send>
           <input type="hidden" name="action" value="answer">
@@ -36,14 +36,14 @@
                   class="answer-tile {{ colors[loop.index0] }} {% if answered and player.answer == loop.index0 %}is-chosen{% elif answered %}is-dimmed{% endif %}"
                   {% if answered %}disabled{% endif %}>
             <span class="answer-shape">{{ shapes[loop.index0] }}</span>
-            <span class="text-left">{{ option }}</span>
+            <span class="answer-label">{{ option }}</span>
           </button>
         </form>
       {% endfor %}
     </div>
 
     {% if answered %}
-      <p class="pop-in mt-6 text-center text-lg font-bold">🔒 Answer locked in — waiting for the others…</p>
+      <p class="pop-in mt-5 text-center font-bold sm:mt-6 sm:text-lg">🔒 Answer locked in — waiting for the others…</p>
     {% endif %}
   </div>
 </div>

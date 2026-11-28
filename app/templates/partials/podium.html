@@ -1,17 +1,17 @@
 {# Final results: a podium for the top three and the full ranking. #}
 {% set medals = ["🥇", "🥈", "🥉"] %}
 <div id="stage" hx-swap-oob="true" data-stage="podium">
-  <div class="glass fade-up p-6 text-center sm:p-10">
-    <h2 class="text-4xl font-black">🏆 Final results</h2>
+  <div class="glass fade-up p-5 text-center sm:p-10">
+    <h2 class="text-3xl font-black sm:text-4xl">🏆 Final results</h2>
 
     {# Podium order on screen: 2nd, 1st, 3rd. #}
-    <div class="mt-10 flex items-end justify-center gap-3 sm:gap-5">
+    <div class="mt-8 flex items-end justify-center gap-2 sm:mt-10 sm:gap-5">
       {% for place in [1, 0, 2] %}
         {% if ranking|length > place %}
           {% set p = ranking[place] %}
           <div class="podium-column" style="animation-delay: {{ [300, 600, 0][place] }}ms">
             <div class="text-3xl">{{ medals[place] }}</div>
-            <div class="mt-1 max-w-28 truncate font-extrabold">{{ p.name }}</div>
+            <div class="mt-1 w-full max-w-28 truncate px-1 font-extrabold">{{ p.name }}</div>
             <div class="text-sm text-violet-100/70">{{ p.score }} pts</div>
             <div class="podium-step podium-{{ place + 1 }}">{{ place + 1 }}</div>
           </div>
@@ -34,11 +34,12 @@
       <p class="mt-6 text-sm text-violet-100/60">Guest scores are not saved. <a href="/register" class="underline">Register</a> to appear on the leaderboard.</p>
     {% endif %}
 
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
+    {# Full-width stacked buttons on phones, one row on larger screens. #}
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
       {% if player.id == room.host_id %}
         <form ws-send>
           <input type="hidden" name="action" value="play_again">
-          <button type="submit" class="btn-primary">↻ Play again</button>
+          <button type="submit" class="btn-primary w-full sm:w-auto">↻ Play again</button>
         </form>
       {% endif %}
       <a href="/leaderboard" class="btn-ghost">Leaderboard</a>

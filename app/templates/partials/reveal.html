@@ -3,7 +3,7 @@
 {% set shapes = ["▲", "◆", "●", "■"] %}
 {% set colors = ["tile-red", "tile-blue", "tile-yellow", "tile-green"] %}
 <div id="stage" hx-swap-oob="true" data-stage="reveal">
-  <div class="glass fade-up p-6 sm:p-8">
+  <div class="glass fade-up p-4 sm:p-8">
     <div class="text-center">
       {% if player.answer is none %}
         <p class="result-banner result-timeout">⏰ Time's up!</p>
@@ -14,20 +14,20 @@
       {% endif %}
     </div>
 
-    <h2 class="question-text mt-6">{{ question.text }}</h2>
+    <h2 class="question-text mt-4 sm:mt-6">{{ question.text }}</h2>
 
-    <div class="mt-6 grid gap-3 sm:grid-cols-2">
+    <div class="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-3">
       {% for option in question.options %}
         <div class="answer-tile {{ colors[loop.index0] }} {% if loop.index0 == question.correct %}is-correct{% else %}is-dimmed{% endif %}">
           <span class="answer-shape">{{ shapes[loop.index0] }}</span>
-          <span class="flex-1 text-left">{{ option }}</span>
-          {% if loop.index0 == question.correct %}<span>✓</span>{% endif %}
-          {% if loop.index0 == player.answer and loop.index0 != question.correct %}<span class="text-sm">your answer</span>{% endif %}
+          <span class="answer-label">{{ option }}</span>
+          {% if loop.index0 == question.correct %}<span class="answer-mark">✓</span>{% endif %}
+          {% if loop.index0 == player.answer and loop.index0 != question.correct %}<span class="answer-mark text-xs">your answer</span>{% endif %}
         </div>
       {% endfor %}
     </div>
 
-    <h3 class="mt-8 text-sm font-bold uppercase tracking-wide text-violet-100/70">Scoreboard</h3>
+    <h3 class="mt-6 text-sm sm:mt-8 font-bold uppercase tracking-wide text-violet-100/70">Scoreboard</h3>
     <ol class="mt-3 space-y-2">
       {% for p in ranking %}
         <li class="player-row {% if p.id == player.id %}is-me{% endif %}">
