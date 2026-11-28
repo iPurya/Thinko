@@ -64,10 +64,14 @@ async def broadcast(room: Room, template_name: str, **context) -> None:
 
 
 async def broadcast_lobby_state(room: Room) -> None:
-    """Refresh the player list for everyone, and the waiting screen if not playing yet."""
+    """Refresh the player list for everyone, and the screens that depend on who is host."""
     await broadcast(room, "partials/player_list.html")
     if room.state == RoomState.WAITING:
         await broadcast(room, "partials/waiting.html")
+    elif room.state == RoomState.FINISHED and room.host_id in room.players:
+        # The host may have changed: make sure the host has the "Play again" button.
+        host = room.players[room.host_id]
+        await send_to(host, render("partials/podium.html", room=room, player=host, ranking=ranking(room)))
 
 
 # --- Game flow ------------------------------------------------------------------

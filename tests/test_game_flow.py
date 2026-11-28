@@ -230,3 +230,19 @@ def test_host_refresh_in_waiting_room_keeps_host_role(client, monkeypatch):
     with client.websocket_connect(f"/ws/rooms/{code}") as bob:
         receive_until(bob, 'data-stage="waiting"')
         assert room.host_id == host_id
+
+
+def test_new_host_at_podium_can_play_again(client):
+    code = create_room(client)  # Sara is the host
+    room = manager.get(code)
+    room.seconds = 0.1
+    with client.websocket_connect(f"/ws/rooms/{code}") as host:
+        receive_until(host, 'data-stage="waiting"')
+        login_as_guest(client, "Bob")
+        with client.websocket_connect(f"/ws/rooms/{code}") as bob:
+            receive_until(bob, 'data-stage="waiting"')
+            host.send_json({"action": "start"})
+            receive_until(bob, 'data-stage="podium"')
+            host.close()
+            # After the grace period Bob becomes host and gets the "Play again" button.
+            assert 'value="play_again"' in receive_until(bob, 'value="play_again"')
