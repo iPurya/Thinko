@@ -66,10 +66,33 @@ def test_landing_redirects_logged_in(client):
 
 def test_landing_page_shows_options(client):
     html = client.get("/").text
-    assert "Log in" in html and "Register" in html and "guest" in html.lower()
+    assert "Log in" in html and "Create an account" in html and 'action="/guest"' in html
 
 
 def test_logout_clears_session(client):
     login_as_guest(client, "Sara")
     client.post("/logout")
     assert client.get("/", follow_redirects=False).status_code == 200
+
+
+def test_landing_page_shows_categories_and_question_counts(client):
+    html = client.get("/").text
+    # The small test question file has 2 categories with 3 questions each.
+    assert "Science" in html and "History" in html
+    assert 'data-stat="questions">6<' in html
+    assert 'data-stat="categories">2<' in html
+    assert "3 questions" in html
+
+
+def test_landing_page_shows_live_rooms(client):
+    login_as_guest(client, "Host")
+    client.post("/rooms", data={"name": "Live", "category_id": "mixed", "question_count": "5", "seconds": "10"})
+    client.post("/logout")
+    assert 'data-stat="rooms">1<' in client.get("/").text
+
+
+def test_guest_error_keeps_landing_page_content(client):
+    response = client.post("/guest", data={"nickname": "x"})
+    assert response.status_code == 400
+    assert "Nickname must be" in response.text
+    assert "Science" in response.text

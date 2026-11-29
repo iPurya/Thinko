@@ -3,47 +3,122 @@
 
 {% block content %}
 {% from "partials/option_badge.html" import option_badge %}
-<section class="grid items-center gap-10 pt-8 lg:grid-cols-2 lg:pt-16">
-  {# Left: the pitch #}
+
+{# ---------- Hero: pitch + one-step guest form, and a preview of the game ---------- #}
+<section class="grid items-center gap-12 pt-4 lg:grid-cols-[1.1fr_1fr] lg:pt-14">
   <div class="fade-up">
-    <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-violet-200">
-      <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
-      Live multiplayer quizzes
+    <p class="live-pill">
+      <span class="live-dot"></span>
+      {% if live_rooms %}
+        {{ live_rooms }} room{{ "" if live_rooms == 1 else "s" }} live · {{ players_online }} playing now
+      {% else %}
+        Live multiplayer quizzes
+      {% endif %}
     </p>
-    <h1 class="text-5xl font-black leading-tight tracking-tight sm:text-6xl">
+
+    <h1 class="mt-5 text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
       Think fast.<br><span class="text-gradient">Answer faster.</span>
     </h1>
-    <p class="mt-5 max-w-md text-lg text-violet-100/80">
+    <p class="mt-5 max-w-lg text-lg text-violet-100/80">
       Create a room, invite your friends and race through questions together.
       The quicker your correct answer, the more points you earn.
     </p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="/register" class="btn-primary">Register</a>
-      <a href="/login" class="btn-ghost">Log in</a>
-    </div>
+
+    {# Playing as a guest takes one field and one click. #}
+    <form id="play" method="post" action="/guest" class="guest-form mt-8">
+      <input name="nickname" value="{{ nickname or '' }}" maxlength="20" required
+             placeholder="Pick a nickname" aria-label="Nickname" class="input guest-input">
+      <button type="submit" class="btn-primary whitespace-nowrap">Play now →</button>
+    </form>
+    {% if guest_error %}<p class="form-error mt-3 max-w-lg">{{ guest_error }}</p>{% endif %}
+    <p class="mt-4 text-sm text-violet-100/70">
+      No sign-up needed. Want your scores on the leaderboard?
+      <a href="/register" class="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Create an account</a>
+      or <a href="/login" class="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">log in</a>.
+    </p>
   </div>
 
-  {# Right: play as guest #}
-  <div class="glass fade-up p-8" style="animation-delay: 120ms">
-    <h2 class="text-2xl font-extrabold">Jump right in</h2>
-    <p class="mt-1 text-violet-100/70">Play as a guest — just pick a nickname.</p>
+  {# A decorative, animated preview of a question (not interactive). #}
+  <div class="preview fade-up" style="animation-delay: 120ms" aria-hidden="true">
+    <div class="float-chip float-chip-top">⚡ Fastest answer: 0.8s</div>
+    <div class="glass preview-card p-5 sm:p-6">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wide text-violet-100/70">Question 3 / 10</span>
+        <span class="countdown">7s</span>
+      </div>
+      <div class="timebar mt-3"><div class="timebar-fill preview-timebar"></div></div>
+      <p class="mt-5 text-center text-xl font-black sm:text-2xl">Which planet is known as the Red Planet?</p>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <div class="answer-tile tile-red is-dimmed">{{ option_badge(0) }}<span class="answer-label">Venus</span></div>
+        <div class="answer-tile tile-blue is-correct">{{ option_badge(1) }}<span class="answer-label">Mars</span></div>
+        <div class="answer-tile tile-yellow is-dimmed">{{ option_badge(2) }}<span class="answer-label">Jupiter</span></div>
+        <div class="answer-tile tile-green is-dimmed">{{ option_badge(3) }}<span class="answer-label">Saturn</span></div>
+      </div>
+      <p class="preview-points">✅ Correct! +870</p>
+    </div>
+    <div class="float-chip float-chip-bottom">🏆 Sara · 2,450 pts</div>
+  </div>
+</section>
 
-    <form method="post" action="/guest" class="mt-6 space-y-4">
-      <label class="block">
-        <span class="text-sm font-semibold text-violet-100/80">Nickname</span>
-        <input name="nickname" value="{{ nickname or '' }}" maxlength="20" required
-               placeholder="e.g. QuizMaster" class="input mt-1">
-      </label>
-      {% if guest_error %}<p class="form-error">{{ guest_error }}</p>{% endif %}
-      <button type="submit" class="btn-primary w-full">Continue as guest</button>
-    </form>
+{# ---------- Real numbers from the database and the running rooms ---------- #}
+<section class="fade-up mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+  <div class="glass stat-card"><span class="stat-value" data-stat="questions">{{ total_questions }}</span><span class="stat-label">questions</span></div>
+  <div class="glass stat-card"><span class="stat-value" data-stat="categories">{{ categories|length }}</span><span class="stat-label">categories</span></div>
+  <div class="glass stat-card"><span class="stat-value" data-stat="rooms">{{ live_rooms }}</span><span class="stat-label">rooms live now</span></div>
+  <div class="glass stat-card"><span class="stat-value" data-stat="players">{{ players_online }}</span><span class="stat-label">players online</span></div>
+</section>
 
-    <div class="mt-8 grid grid-cols-4 gap-2" aria-hidden="true">
-      <div class="tile-red mini-tile">{{ option_badge(0) }}</div>
-      <div class="tile-blue mini-tile">{{ option_badge(1) }}</div>
-      <div class="tile-yellow mini-tile">{{ option_badge(2) }}</div>
-      <div class="tile-green mini-tile">{{ option_badge(3) }}</div>
+{# ---------- How it works ---------- #}
+<section class="mt-20">
+  <h2 class="section-title">How it works</h2>
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <div class="glass step-card">
+      <span class="step-number">1</span>
+      <h3 class="mt-4 text-xl font-extrabold">Pick a nickname</h3>
+      <p class="mt-2 text-violet-100/70">Play as a guest in seconds, or register to keep your scores on the leaderboard.</p>
+    </div>
+    <div class="glass step-card">
+      <span class="step-number">2</span>
+      <h3 class="mt-4 text-xl font-extrabold">Create or join a room</h3>
+      <p class="mt-2 text-violet-100/70">Choose a category, how many questions and how much time. Share the room code with friends.</p>
+    </div>
+    <div class="glass step-card">
+      <span class="step-number">3</span>
+      <h3 class="mt-4 text-xl font-extrabold">Answer fast, win big</h3>
+      <p class="mt-2 text-violet-100/70">Everyone sees the same question at once. Quick correct answers earn up to 1000 points.</p>
     </div>
   </div>
 </section>
+
+{# ---------- Categories (from the database) ---------- #}
+<section class="mt-20">
+  <h2 class="section-title">Pick your topic</h2>
+  <p class="mt-2 text-center text-violet-100/70">Play one category, or mix them all together.</p>
+  <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for category in categories %}
+      <div class="glass category-card">
+        <span class="category-emoji">{{ category.emoji }}</span>
+        <div class="min-w-0">
+          <h3 class="text-lg font-extrabold">{{ category.name }}</h3>
+          <p class="text-sm text-violet-100/70">{{ category.description }}</p>
+          <p class="mt-2 text-xs font-bold uppercase tracking-wide text-violet-200/80">{{ question_counts.get(category.id, 0) }} questions</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{# ---------- Final call to action ---------- #}
+<section class="cta-band mt-20">
+  <h2 class="text-3xl font-black sm:text-4xl">Ready to play?</h2>
+  <p class="mt-2 text-violet-100/80">Grab a nickname and start your first room in under a minute.</p>
+  <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+    <a href="#play" class="btn-primary">Play as guest</a>
+    <a href="/register" class="btn-ghost">Create an account</a>
+  </div>
+</section>
+
+<footer class="mt-16 border-t border-white/10 pt-6 text-center text-sm text-violet-100/50">
+  Thinko · a real-time quiz game built with FastAPI, htmx and Alpine.js
+</footer>
 {% endblock %}
