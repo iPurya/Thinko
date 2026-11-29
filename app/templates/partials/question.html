@@ -7,7 +7,7 @@
 #}
 {% set question = room.current_question %}
 {% set answered = player.answer is not none %}
-{% set shapes = ["▲", "◆", "●", "■"] %}
+{% from "partials/shapes.html" import shape_icon %}
 {% set colors = ["tile-red", "tile-blue", "tile-yellow", "tile-green"] %}
 <div id="stage" hx-swap-oob="true" data-stage="question">
   <div class="glass fade-up p-4 sm:p-8">
@@ -35,7 +35,7 @@
           <button type="submit"
                   class="answer-tile {{ colors[loop.index0] }} {% if answered and player.answer == loop.index0 %}is-chosen{% elif answered %}is-dimmed{% endif %}"
                   {% if answered %}disabled{% endif %}>
-            <span class="answer-shape">{{ shapes[loop.index0] }}</span>
+            {{ shape_icon(loop.index0) }}
             <span class="answer-label">{{ option }}</span>
           </button>
         </form>

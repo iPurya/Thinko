@@ -2,6 +2,7 @@
 {% block title %}Welcome{% endblock %}
 
 {% block content %}
+{% from "partials/shapes.html" import shape_icon %}
 <section class="grid items-center gap-10 pt-8 lg:grid-cols-2 lg:pt-16">
   {# Left: the pitch #}
   <div class="fade-up">
@@ -38,10 +39,10 @@
     </form>
 
     <div class="mt-8 grid grid-cols-4 gap-2" aria-hidden="true">
-      <div class="tile-red mini-tile">▲</div>
-      <div class="tile-blue mini-tile">◆</div>
-      <div class="tile-yellow mini-tile">●</div>
-      <div class="tile-green mini-tile">■</div>
+      <div class="tile-red mini-tile">{{ shape_icon(0) }}</div>
+      <div class="tile-blue mini-tile">{{ shape_icon(1) }}</div>
+      <div class="tile-yellow mini-tile">{{ shape_icon(2) }}</div>
+      <div class="tile-green mini-tile">{{ shape_icon(3) }}</div>
     </div>
   </div>
 </section>

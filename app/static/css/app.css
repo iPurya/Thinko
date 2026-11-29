@@ -263,7 +263,20 @@ body {
 .answer-tile:not(:disabled):hover { transform: translateY(-3px) scale(1.01); filter: brightness(1.08); }
 .answer-tile:not(:disabled):active { transform: translateY(1px); }
 .answer-tile:disabled { cursor: default; }
-.answer-shape { font-size: 1.5rem; width: 2rem; text-align: center; flex-shrink: 0; }
+/* The shape icon sits in a soft round badge so all four look balanced. */
+.shape-badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.16);
+  color: #fff;
+}
+.shape-icon { width: 1.3rem; height: 1.3rem; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+.mini-tile .shape-badge { width: 2.25rem; height: 2.25rem; }
+.mini-tile .shape-icon { width: 1.15rem; height: 1.15rem; }
 
 .answer-tile.is-chosen { outline: 4px solid #fff; outline-offset: 3px; }
 .answer-tile.is-dimmed { opacity: 0.3; filter: grayscale(0.6); }
@@ -344,7 +357,7 @@ body {
     line-height: 1.2;
     text-align: center;
   }
-  .answer-shape { font-size: 1.35rem; width: auto; }
+  .shape-badge { width: 2.4rem; height: 2.4rem; }
   .room-code { font-size: 0.95rem; letter-spacing: 0.12em; padding: 0.4rem 0.6rem; }
   .result-banner { font-size: 1.1rem; padding: 0.5rem 1.1rem; }
   .countdown { font-size: 1.05rem; min-width: 3rem; }
