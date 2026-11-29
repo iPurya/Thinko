@@ -58,6 +58,24 @@ filled with questions on the first start.
 (or use `localhost` in one tab and `127.0.0.1` in another) — each counts as a
 different player.
 
+## Deployment (Docker)
+
+`docker-compose.yml` runs the app in one container (`thinko-app`, port 8000,
+built from the `Dockerfile`). HTTPS is provided by a reverse proxy that is set
+up separately on the server; the app joins the shared Docker network `web`, so
+the proxy can forward the domain to `thinko-app:8000` (WebSockets included).
+
+```bash
+git clone https://github.com/iPurya/Thinko.git && cd Thinko
+printf 'THINKO_SECRET_KEY=%s
+' "$(openssl rand -hex 32)" > .env
+docker network create web   # once per server, if it does not exist yet
+docker compose up -d --build
+```
+
+The database is stored in the `thinko_db` Docker volume.
+To update: `git pull && docker compose up -d --build`.
+
 ## Running the tests
 
 ```bash
