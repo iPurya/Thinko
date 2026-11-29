@@ -1,0 +1,11 @@
+{#
+  The letter badge shown on each answer tile: A, B, C or D.
+  Letters make it easy to talk about answers out loud ("it's B!") and,
+  together with the tile colors, keep the options easy to tell apart.
+
+      {% from "partials/option_badge.html" import option_badge %}
+      {{ option_badge(0) }}   →  A
+#}
+{% macro option_badge(index) -%}
+<span class="option-badge" aria-hidden="true">{{ "ABCD"[index] }}</span>
+{%- endmacro %}

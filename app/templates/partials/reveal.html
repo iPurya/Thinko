@@ -1,6 +1,6 @@
 {# The correct answer, this player's result, and the top of the scoreboard. #}
 {% set question = room.current_question %}
-{% from "partials/shapes.html" import shape_icon %}
+{% from "partials/option_badge.html" import option_badge %}
 {% set colors = ["tile-red", "tile-blue", "tile-yellow", "tile-green"] %}
 <div id="stage" hx-swap-oob="true" data-stage="reveal">
   <div class="glass fade-up p-4 sm:p-8">
@@ -19,7 +19,7 @@
     <div class="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-3">
       {% for option in question.options %}
         <div class="answer-tile {{ colors[loop.index0] }} {% if loop.index0 == question.correct %}is-correct{% else %}is-dimmed{% endif %}">
-          {{ shape_icon(loop.index0) }}
+          {{ option_badge(loop.index0) }}
           <span class="answer-label">{{ option }}</span>
           {% if loop.index0 == question.correct %}<span class="answer-mark">✓</span>{% endif %}
           {% if loop.index0 == player.answer and loop.index0 != question.correct %}<span class="answer-mark text-xs">your answer</span>{% endif %}
