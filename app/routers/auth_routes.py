@@ -5,7 +5,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
-from sqlmodel import select
+from sqlmodel import Session, func, select
 
 from app.auth import (
     get_current_player,
@@ -16,7 +16,8 @@ from app.auth import (
     verify_password,
 )
 from app.database import SessionDep
-from app.models import User
+from app.models import Category, Question, User
+from app.rooms import manager
 from app.templating import templates
 
 router = APIRouter()
@@ -27,12 +28,30 @@ def go_to_lobby() -> RedirectResponse:
     return RedirectResponse("/lobby", status_code=303)
 
 
+def landing_context(session: Session) -> dict:
+    """Real numbers for the welcome page: categories, question counts and live activity."""
+    # One query: how many questions each category has.
+    counts = dict(
+        session.exec(select(Question.category_id, func.count(Question.id)).group_by(Question.category_id)).all()
+    )
+    categories = session.exec(select(Category).order_by(Category.name)).all()
+    rooms = manager.list_rooms()
+    return {
+        "player": None,
+        "categories": categories,
+        "question_counts": counts,
+        "total_questions": sum(counts.values()),
+        "live_rooms": len(rooms),
+        "players_online": sum(len(room.players) for room in rooms),
+    }
+
+
 @router.get("/", response_class=HTMLResponse)
 def landing(request: Request, session: SessionDep):
     """Show the welcome page, or skip it if the visitor is already known."""
     if get_current_player(request, session) is not None:
         return go_to_lobby()
-    return templates.TemplateResponse(request, "index.html", {"player": None})
+    return templates.TemplateResponse(request, "index.html", landing_context(session))
 
 
 @router.get("/register", response_class=HTMLResponse)
@@ -98,12 +117,12 @@ def login(
 
 
 @router.post("/guest", response_class=HTMLResponse)
-def continue_as_guest(request: Request, nickname: Annotated[str, Form()]):
+def continue_as_guest(request: Request, session: SessionDep, nickname: Annotated[str, Form()]):
     """Play without an account: only a nickname is needed."""
     nickname = nickname.strip()
     error = validate_nickname(nickname)
     if error:
-        context = {"player": None, "guest_error": error, "nickname": nickname}
+        context = landing_context(session) | {"guest_error": error, "nickname": nickname}
         return templates.TemplateResponse(request, "index.html", context, status_code=400)
 
     request.session.clear()
