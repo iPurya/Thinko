@@ -49,6 +49,8 @@
               <span aria-hidden="true">↪</span><span class="sr-only sm:not-sr-only sm:ml-1.5">Log out</span>
             </button>
           </form>
+        {% else %}
+          <a href="/login" class="nav-link">Log in</a>
         {% endif %}
       </div>
     </nav>
