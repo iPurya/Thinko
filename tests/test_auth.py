@@ -9,7 +9,7 @@ from tests.conftest import login_as_guest, register
 def test_register_logs_in_and_redirects(client):
     response = client.post(
         "/register",
-        data={"username": "alice", "password": "pass1234", "confirm": "pass1234"},
+        data={"username": "alice", "password": "pass1234"},
         follow_redirects=False,
     )
     assert response.status_code == 303
@@ -20,7 +20,7 @@ def test_register_duplicate_username(client):
     register(client, "alice")
     client.post("/logout")
     response = client.post(
-        "/register", data={"username": "alice", "password": "pass1234", "confirm": "pass1234"}
+        "/register", data={"username": "alice", "password": "pass1234"}
     )
     assert response.status_code == 400
     assert "already taken" in response.text
@@ -28,10 +28,9 @@ def test_register_duplicate_username(client):
 
 def test_register_rejects_bad_input(client):
     bad_forms = [
-        {"username": "ab", "password": "pass1234", "confirm": "pass1234"},
-        {"username": "bad name!", "password": "pass1234", "confirm": "pass1234"},
-        {"username": "carol", "password": "123", "confirm": "123"},
-        {"username": "carol", "password": "pass1234", "confirm": "other"},
+        {"username": "ab", "password": "pass1234"},
+        {"username": "bad name!", "password": "pass1234"},
+        {"username": "carol", "password": "123"},
     ]
     for data in bad_forms:
         assert client.post("/register", data=data).status_code == 400, data
@@ -96,3 +95,9 @@ def test_guest_error_keeps_landing_page_content(client):
     assert response.status_code == 400
     assert "Nickname must be" in response.text
     assert "Science" in response.text
+
+
+def test_register_form_has_no_confirm_password_field(client):
+    html = client.get("/register").text
+    assert 'name="password"' in html
+    assert 'name="confirm"' not in html and "Confirm password" not in html

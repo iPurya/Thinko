@@ -82,7 +82,7 @@ def register(client: TestClient, username: str, password: str = "pass1234") -> N
     """Register (and therefore log in) a user."""
     response = client.post(
         "/register",
-        data={"username": username, "password": password, "confirm": password},
+        data={"username": username, "password": password},
         follow_redirects=False,
     )
     assert response.status_code == 303, response.text

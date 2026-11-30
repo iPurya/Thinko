@@ -66,13 +66,10 @@ def register(
     session: SessionDep,
     username: Annotated[str, Form()],
     password: Annotated[str, Form()],
-    confirm: Annotated[str, Form()],
 ):
     """Create an account and log the new user in."""
     username = username.strip()
     error = validate_username(username) or validate_password(password)
-    if error is None and password != confirm:
-        error = "Passwords do not match."
     if error is None and session.exec(select(User).where(User.username == username)).first():
         error = "This username is already taken."
 

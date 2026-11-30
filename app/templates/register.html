@@ -16,10 +16,6 @@
       <span class="text-sm font-semibold text-violet-100/80">Password</span>
       <input name="password" type="password" required class="input mt-1" placeholder="at least 4 characters">
     </label>
-    <label class="block">
-      <span class="text-sm font-semibold text-violet-100/80">Confirm password</span>
-      <input name="confirm" type="password" required class="input mt-1">
-    </label>
     {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
     <button type="submit" class="btn-primary w-full">Register</button>
   </form>
