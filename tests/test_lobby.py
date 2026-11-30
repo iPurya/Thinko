@@ -70,3 +70,21 @@ def test_create_room_rejects_tampered_form(client, override):
     response = client.post("/rooms", data=VALID_FORM | override)
     assert response.status_code == 400
     assert manager.rooms == {}
+
+
+def test_create_room_form_uses_choice_buttons_not_dropdowns(client):
+    login_as_guest(client, "Sara")
+    html = client.get("/lobby").text
+    assert "<select" not in html
+    assert 'type="radio" name="category_id" value="mixed" checked' in html
+    assert 'type="radio" name="question_count" value="5" checked' in html
+    assert 'type="radio" name="seconds" value="10" checked' in html
+
+
+def test_create_room_form_keeps_choices_after_error(client):
+    login_as_guest(client, "Sara")
+    html = client.post(
+        "/rooms", data={"name": " ", "category_id": "mixed", "question_count": "15", "seconds": "20"}
+    ).text
+    assert 'type="radio" name="question_count" value="15" checked' in html
+    assert 'type="radio" name="seconds" value="20" checked' in html

@@ -21,51 +21,73 @@
     {% include "partials/room_list.html" %}
   </section>
 
-  {# Create-room modal #}
+  {#
+    Create-room modal. Every choice is a group of radio buttons styled as
+    tiles: the browser sends the same fields as before (category_id,
+    question_count, seconds), so the server code does not change.
+  #}
+  {% set chosen_category = form.category_id or "mixed" %}
+  {% set chosen_count = form.question_count or config.QUESTION_COUNT_CHOICES[0]|string %}
+  {% set chosen_seconds = form.seconds or config.SECONDS_CHOICES[0]|string %}
   <div x-show="open" x-transition.opacity x-cloak
-       class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm">
-    <div class="glass w-full max-w-lg p-6 sm:p-8" @click.outside="open = false">
+       class="fixed inset-0 z-50 flex overflow-y-auto bg-black/60 p-4 backdrop-blur-sm">
+    <div class="glass m-auto w-full max-w-xl p-6 sm:p-8" @click.outside="open = false">
       <div class="flex items-center justify-between">
         <h2 class="text-2xl font-extrabold">Create a room</h2>
         <button type="button" class="nav-link text-xl" @click="open = false" aria-label="Close">✕</button>
       </div>
 
-      <form method="post" action="/rooms" class="mt-6 space-y-4">
+      <form method="post" action="/rooms" class="mt-6 space-y-6">
         <label class="block">
-          <span class="text-sm font-semibold text-violet-100/80">Room name</span>
+          <span class="field-label">Room name</span>
           <input name="name" value="{{ form.name or '' }}" maxlength="40" required
-                 placeholder="e.g. Friday Night Quiz" class="input mt-1">
+                 placeholder="e.g. Friday Night Quiz" class="input mt-2">
         </label>
 
-        <label class="block">
-          <span class="text-sm font-semibold text-violet-100/80">Category</span>
-          <select name="category_id" class="select mt-1">
-            <option value="mixed">🎲 Mixed (all categories)</option>
+        <fieldset>
+          <legend class="field-label">Category</legend>
+          <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <label class="choice-tile col-span-full">
+              <input type="radio" name="category_id" value="mixed" {% if chosen_category == "mixed" %}checked{% endif %} class="sr-only">
+              <span class="choice-emoji">🎲</span>
+              <span class="min-w-0">
+                <span class="block font-bold">Mixed</span>
+                <span class="block text-xs text-violet-100/60">Questions from every category</span>
+              </span>
+            </label>
             {% for category in categories %}
-              <option value="{{ category.id }}" {% if form.category_id == category.id|string %}selected{% endif %}>
-                {{ category.emoji }} {{ category.name }}
-              </option>
+              <label class="choice-tile">
+                <input type="radio" name="category_id" value="{{ category.id }}" {% if chosen_category == category.id|string %}checked{% endif %} class="sr-only">
+                <span class="choice-emoji">{{ category.emoji }}</span>
+                <span class="min-w-0 font-bold leading-tight">{{ category.name }}</span>
+              </label>
             {% endfor %}
-          </select>
-        </label>
+          </div>
+        </fieldset>
 
-        <div class="grid grid-cols-2 gap-4">
-          <label class="block">
-            <span class="text-sm font-semibold text-violet-100/80">Questions</span>
-            <select name="question_count" class="select mt-1">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <fieldset>
+            <legend class="field-label">Questions</legend>
+            <div class="segmented mt-2">
               {% for n in config.QUESTION_COUNT_CHOICES %}
-                <option value="{{ n }}" {% if form.question_count == n|string %}selected{% endif %}>{{ n }} questions</option>
+                <label class="segment">
+                  <input type="radio" name="question_count" value="{{ n }}" {% if chosen_count == n|string %}checked{% endif %} class="sr-only">
+                  <span>{{ n }}</span>
+                </label>
               {% endfor %}
-            </select>
-          </label>
-          <label class="block">
-            <span class="text-sm font-semibold text-violet-100/80">Time per question</span>
-            <select name="seconds" class="select mt-1">
-              {% for s in config.SECONDS_CHOICES %}
-                <option value="{{ s }}" {% if form.seconds == s|string %}selected{% endif %}>{{ s }} seconds</option>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="field-label">Time per question</legend>
+            <div class="segmented mt-2">
+              {% for sec in config.SECONDS_CHOICES %}
+                <label class="segment">
+                  <input type="radio" name="seconds" value="{{ sec }}" {% if chosen_seconds == sec|string %}checked{% endif %} class="sr-only">
+                  <span>{{ sec }}s</span>
+                </label>
               {% endfor %}
-            </select>
-          </label>
+            </div>
+          </fieldset>
         </div>
 
         {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
