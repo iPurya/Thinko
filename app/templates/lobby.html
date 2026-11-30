@@ -30,14 +30,14 @@
   {% set chosen_count = form.question_count or config.QUESTION_COUNT_CHOICES[0]|string %}
   {% set chosen_seconds = form.seconds or config.SECONDS_CHOICES[0]|string %}
   <div x-show="open" x-transition.opacity x-cloak
-       class="fixed inset-0 z-50 flex overflow-y-auto bg-black/60 p-4 backdrop-blur-sm">
-    <div class="glass m-auto w-full max-w-xl p-6 sm:p-8" @click.outside="open = false">
+       class="fixed inset-0 z-50 flex overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:p-4">
+    <div class="glass m-auto w-full max-w-xl p-4 min-[360px]:p-5 sm:p-8" @click.outside="open = false">
       <div class="flex items-center justify-between">
-        <h2 class="text-2xl font-extrabold">Create a room</h2>
+        <h2 class="text-xl font-extrabold sm:text-2xl">Create a room</h2>
         <button type="button" class="nav-link text-xl" @click="open = false" aria-label="Close">✕</button>
       </div>
 
-      <form method="post" action="/rooms" class="mt-6 space-y-6">
+      <form method="post" action="/rooms" class="mt-4 space-y-4 sm:mt-6 sm:space-y-5">
         <label class="block">
           <span class="field-label">Room name</span>
           <input name="name" value="{{ form.name or '' }}" maxlength="40" required
@@ -46,26 +46,25 @@
 
         <fieldset>
           <legend class="field-label">Category</legend>
-          <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {# "Mixed" is one slim row; the categories are small stacked tiles, three per row. #}
+          <div class="mt-2 grid grid-cols-3 gap-2">
             <label class="choice-tile col-span-full">
               <input type="radio" name="category_id" value="mixed" {% if chosen_category == "mixed" %}checked{% endif %} class="sr-only">
               <span class="choice-emoji">🎲</span>
-              <span class="min-w-0">
-                <span class="block font-bold">Mixed</span>
-                <span class="block text-xs text-violet-100/60">Questions from every category</span>
-              </span>
+              <span class="min-w-0 font-bold">Mixed</span>
+              <span class="ml-auto truncate text-xs text-violet-100/60">all categories</span>
             </label>
             {% for category in categories %}
-              <label class="choice-tile">
+              <label class="choice-tile choice-tile-stacked">
                 <input type="radio" name="category_id" value="{{ category.id }}" {% if chosen_category == category.id|string %}checked{% endif %} class="sr-only">
                 <span class="choice-emoji">{{ category.emoji }}</span>
-                <span class="min-w-0 font-bold leading-tight">{{ category.name }}</span>
+                <span class="choice-name">{{ category.name }}</span>
               </label>
             {% endfor %}
           </div>
         </fieldset>
 
-        <div class="grid gap-6 sm:grid-cols-2">
+        <div class="grid grid-cols-2 gap-3 sm:gap-5">
           <fieldset>
             <legend class="field-label">Questions</legend>
             <div class="segmented mt-2">
@@ -78,7 +77,7 @@
             </div>
           </fieldset>
           <fieldset>
-            <legend class="field-label">Time per question</legend>
+            <legend class="field-label">Seconds each</legend>
             <div class="segmented mt-2">
               {% for sec in config.SECONDS_CHOICES %}
                 <label class="segment">

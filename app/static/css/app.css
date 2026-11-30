@@ -515,6 +515,20 @@ body {
   font-size: 1.15rem;
 }
 
+/* Category tiles: emoji on top, name below, centered; long names wrap. */
+.choice-tile-stacked {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.6rem 0.25rem;
+  text-align: center;
+}
+.choice-tile-stacked .choice-emoji { width: auto; height: auto; background: none; font-size: 1.35rem; line-height: 1; }
+/* Names wrap only between words ("General / Knowledge"), never inside a word. */
+.choice-name { max-width: 100%; font-size: 0.8rem; font-weight: 700; line-height: 1.15; }
+@media (max-width: 359px) { .choice-name { font-size: 0.72rem; } }
+@media (min-width: 640px) { .choice-name { font-size: 0.9rem; } }
+
 /* Three equal buttons in a row, like a switch. */
 .segmented {
   display: grid;
@@ -528,7 +542,7 @@ body {
 }
 .segment span {
   display: block;
-  padding: 0.55rem 0;
+  padding: 0.5rem 0;
   border-radius: 0.65rem;
   text-align: center;
   font-weight: 800;
