@@ -1,27 +1,33 @@
 {% extends "base.html" %}
-{% block title %}Register{% endblock %}
+{% block title %}Create an account{% endblock %}
 
 {% block content %}
-<div class="glass fade-up mx-auto mt-10 max-w-md p-8">
-  <h1 class="text-3xl font-black">Create an account</h1>
-  <p class="mt-1 text-violet-100/70">Your scores will be saved on the leaderboard.</p>
+{% from "partials/icons.html" import icon %}
+{% from "partials/password_field.html" import password_field %}
+<div class="fade-up mx-auto max-w-md pt-4 sm:pt-8">
+  <div class="text-center">
+    <span class="icon-tile mx-auto !h-14 !w-14">{{ icon("user-plus", size=26) }}</span>
+    <h1 class="mt-4 text-3xl font-extrabold">Create an account</h1>
+    <p class="mt-2 text-slate-600">Your scores will be saved on the leaderboard.</p>
+  </div>
 
-  <form method="post" action="/register" class="mt-6 space-y-4">
-    <label class="block">
-      <span class="text-sm font-semibold text-violet-100/80">Username</span>
-      <input name="username" value="{{ username or '' }}" maxlength="20" required autofocus
-             class="input mt-1" placeholder="letters, digits, underscore">
-    </label>
-    <label class="block">
-      <span class="text-sm font-semibold text-violet-100/80">Password</span>
-      <input name="password" type="password" required class="input mt-1" placeholder="at least 4 characters">
-    </label>
-    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
-    <button type="submit" class="btn-primary w-full">Register</button>
+  <form method="post" action="/register" class="card mt-8 space-y-5 p-6 sm:p-8">
+    {% if error %}
+      <p class="alert alert-error" role="alert">{{ icon("circle-x", size=18) }}{{ error }}</p>
+    {% endif %}
+    <div>
+      <label for="username" class="field-label">Username</label>
+      <input id="username" name="username" value="{{ username or '' }}" maxlength="20" required autofocus
+             autocomplete="username" autocapitalize="none" spellcheck="false"
+             aria-describedby="username-hint" class="input mt-2">
+      <p id="username-hint" class="field-hint mt-1.5">3–20 characters: letters, digits or underscore.</p>
+    </div>
+    {{ password_field("new-password", hint="At least 4 characters.") }}
+    <button type="submit" class="btn btn-primary btn-lg w-full">Register</button>
   </form>
 
-  <p class="mt-6 text-center text-sm text-violet-100/70">
-    Already have an account? <a href="/login" class="font-semibold text-white underline">Log in</a>
+  <p class="mt-6 text-center text-sm text-slate-600">
+    Already have an account? <a href="/login" class="font-semibold text-blue-700 underline-offset-4 hover:underline">Log in</a>
   </p>
 </div>
 {% endblock %}

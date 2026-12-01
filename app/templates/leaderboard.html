@@ -2,41 +2,53 @@
 {% block title %}Leaderboard{% endblock %}
 
 {% block content %}
-{% set medals = ["🥇", "🥈", "🥉"] %}
-<section class="fade-up pt-6">
-  <h1 class="text-4xl font-black tracking-tight">Leaderboard</h1>
-  <p class="mt-1 text-violet-100/70">The top registered players of all time.</p>
+{% from "partials/icons.html" import icon %}
+<section class="fade-up flex items-center gap-4">
+  <span class="icon-tile icon-tile-gold !h-14 !w-14">{{ icon("trophy", size=28) }}</span>
+  <div>
+    <p class="kicker">Hall of fame</p>
+    <h1 class="text-4xl font-extrabold">Leaderboard</h1>
+  </div>
 </section>
+<p class="fade-up mt-3 text-slate-600">The top registered players of all time, ranked by total score.</p>
 
-<div class="glass fade-up mt-8 overflow-hidden" style="animation-delay: 100ms">
+<div class="card fade-up mt-8 overflow-hidden" style="animation-delay: 100ms">
   {% if users %}
-    <table class="leaderboard w-full text-left">
+    <table class="table">
+      <caption class="sr-only">Top players by total score</caption>
       <thead>
         <tr>
-          <th class="w-16 text-center">#</th>
-          <th>Player</th>
-          <th class="text-right">Score</th>
-          <th class="hidden text-right sm:table-cell">Games</th>
-          <th class="text-right">Wins</th>
+          <th scope="col" class="w-16 text-center">Rank</th>
+          <th scope="col">Player</th>
+          <th scope="col" class="text-right">Score</th>
+          <th scope="col" class="hidden text-right sm:table-cell">Games</th>
+          <th scope="col" class="text-right">Wins</th>
         </tr>
       </thead>
       <tbody>
         {% for user in users %}
           <tr class="{% if player and player.user_id == user.id %}is-me{% endif %}">
-            <td class="text-center text-xl font-black">{{ medals[loop.index0] if loop.index0 < 3 else loop.index }}</td>
-            <td class="font-bold">{{ user.username }}</td>
-            <td class="text-right font-black">{{ user.total_score }}</td>
-            <td class="hidden text-right sm:table-cell">{{ user.games_played }}</td>
-            <td class="text-right">{{ user.wins }}</td>
+            <td><span class="rank-badge mx-auto {% if loop.index <= 3 %}rank-{{ loop.index }}{% endif %}">{{ loop.index }}</span></td>
+            <td>
+              <span class="flex min-w-0 items-center gap-2.5">
+                <span class="avatar avatar-sm">{{ user.username[:1]|upper }}</span>
+                <span class="truncate font-semibold">{{ user.username }}</span>
+                {% if loop.index == 1 %}<span class="text-amber-500">{{ icon("crown", size=18, label="Top player") }}</span>{% endif %}
+              </span>
+            </td>
+            <td class="tabular text-right font-display text-lg font-bold">{{ user.total_score }}</td>
+            <td class="tabular hidden text-right text-slate-600 sm:table-cell">{{ user.games_played }}</td>
+            <td class="tabular text-right text-slate-600">{{ user.wins }}</td>
           </tr>
         {% endfor %}
       </tbody>
     </table>
   {% else %}
-    <div class="grid place-items-center px-6 py-16 text-center">
-      <div class="text-5xl">🏆</div>
-      <p class="mt-4 text-xl font-bold">No games played yet.</p>
-      <p class="mt-1 text-violet-100/70">Register and finish a game to claim the first spot.</p>
+    <div class="flex flex-col items-center px-6 py-16 text-center">
+      <span class="icon-tile icon-tile-gold !h-14 !w-14">{{ icon("medal", size=26) }}</span>
+      <p class="mt-5 text-xl font-bold">No games played yet.</p>
+      <p class="mt-1 text-slate-600">Register and finish a game to claim the first spot.</p>
+      <a href="/register" class="btn btn-primary mt-6">{{ icon("user-plus", size=18) }}Create an account</a>
     </div>
   {% endif %}
 </div>

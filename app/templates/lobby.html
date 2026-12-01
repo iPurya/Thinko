@@ -2,19 +2,21 @@
 {% block title %}Lobby{% endblock %}
 
 {% block content %}
-{# `open` controls the "create room" modal. It starts open if the form had an error. #}
+{% from "partials/icons.html" import icon, category_icon %}
+{# `open` controls the "create room" dialog. It starts open if the form had an error. #}
 <div x-data="{ open: {{ 'true' if error else 'false' }} }" @keydown.escape.window="open = false">
 
-  <section class="fade-up flex flex-col gap-4 pt-6 sm:flex-row sm:items-end sm:justify-between">
+  <section class="fade-up flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
     <div>
-      <h1 class="text-4xl font-black tracking-tight">Game lobby</h1>
-      <p class="mt-1 text-violet-100/70">Join a room or create your own. The list updates by itself.</p>
+      <p class="kicker">Lobby</p>
+      <h1 class="mt-1 text-4xl font-extrabold">Find a room</h1>
+      <p class="mt-2 text-slate-600">Join a waiting room or start your own. This list updates by itself.</p>
     </div>
-    <button type="button" class="btn-primary" @click="open = true">＋ Create room</button>
+    <button type="button" class="btn btn-primary btn-lg" @click="open = true">{{ icon("plus", size=20) }}Create room</button>
   </section>
 
   {# The room list is refreshed by htmx every few seconds. #}
-  <section id="room-list" class="mt-8"
+  <section id="room-list" class="mt-8" aria-live="polite"
            hx-get="/lobby/rooms"
            hx-trigger="every {{ config.LOBBY_REFRESH_SECONDS }}s"
            hx-swap="innerHTML">
@@ -22,42 +24,48 @@
   </section>
 
   {#
-    Create-room modal. Every choice is a group of radio buttons styled as
+    Create-room dialog. Every choice is a group of radio buttons styled as
     tiles: the browser sends the same fields as before (category_id,
     question_count, seconds), so the server code does not change.
   #}
   {% set chosen_category = form.category_id or "mixed" %}
   {% set chosen_count = form.question_count or config.QUESTION_COUNT_CHOICES[0]|string %}
   {% set chosen_seconds = form.seconds or config.SECONDS_CHOICES[0]|string %}
-  <div x-show="open" x-transition.opacity x-cloak
-       class="fixed inset-0 z-50 flex overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:p-4">
-    <div class="glass m-auto w-full max-w-xl p-4 min-[360px]:p-5 sm:p-8" @click.outside="open = false">
-      <div class="flex items-center justify-between">
-        <h2 class="text-xl font-extrabold sm:text-2xl">Create a room</h2>
-        <button type="button" class="nav-link text-xl" @click="open = false" aria-label="Close">✕</button>
+  <div x-show="open" x-transition.opacity x-cloak class="dialog-backdrop fixed inset-0 z-50 flex overflow-y-auto p-3 sm:p-4">
+    <div class="dialog card m-auto w-full max-w-xl p-5 sm:p-7" role="dialog" aria-modal="true" aria-labelledby="create-title"
+         @click.outside="open = false">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="icon-tile !h-10 !w-10">{{ icon("sparkles", size=20) }}</span>
+          <h2 id="create-title" class="text-xl font-bold sm:text-2xl">Create a room</h2>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm !px-2.5" @click="open = false">{{ icon("x", size=22, label="Close") }}</button>
       </div>
 
-      <form method="post" action="/rooms" class="mt-4 space-y-4 sm:mt-6 sm:space-y-5">
-        <label class="block">
-          <span class="field-label">Room name</span>
-          <input name="name" value="{{ form.name or '' }}" maxlength="40" required
+      <form method="post" action="/rooms" class="mt-5 space-y-5">
+        {% if error %}
+          <p class="alert alert-error" role="alert">{{ icon("circle-x", size=18) }}{{ error }}</p>
+        {% endif %}
+
+        <div>
+          <label for="room-name" class="field-label">Room name</label>
+          <input id="room-name" name="name" value="{{ form.name or '' }}" maxlength="40" required
                  placeholder="e.g. Friday Night Quiz" class="input mt-2">
-        </label>
+        </div>
 
         <fieldset>
           <legend class="field-label">Category</legend>
-          {# "Mixed" is one slim row; the categories are small stacked tiles, three per row. #}
           <div class="mt-2 grid grid-cols-3 gap-2">
-            <label class="choice-tile col-span-full">
+            <label class="choice col-span-full">
               <input type="radio" name="category_id" value="mixed" {% if chosen_category == "mixed" %}checked{% endif %} class="sr-only">
-              <span class="choice-emoji">🎲</span>
-              <span class="min-w-0 font-bold">Mixed</span>
-              <span class="ml-auto truncate text-xs text-violet-100/60">all categories</span>
+              {{ category_icon("Mixed", size=20) }}
+              <span class="font-semibold">Mixed</span>
+              <span class="ml-auto truncate text-sm text-slate-600">all categories</span>
             </label>
             {% for category in categories %}
-              <label class="choice-tile choice-tile-stacked">
+              <label class="choice choice-stacked">
                 <input type="radio" name="category_id" value="{{ category.id }}" {% if chosen_category == category.id|string %}checked{% endif %} class="sr-only">
-                <span class="choice-emoji">{{ category.emoji }}</span>
+                {{ category_icon(category.name, size=22) }}
                 <span class="choice-name">{{ category.name }}</span>
               </label>
             {% endfor %}
@@ -89,8 +97,7 @@
           </fieldset>
         </div>
 
-        {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
-        <button type="submit" class="btn-primary w-full">Create and enter</button>
+        <button type="submit" class="btn btn-primary btn-lg w-full">Create and enter {{ icon("arrow-right", size=18) }}</button>
       </form>
     </div>
   </div>

@@ -2,26 +2,31 @@
 {% block title %}Log in{% endblock %}
 
 {% block content %}
-<div class="glass fade-up mx-auto mt-10 max-w-md p-8">
-  <h1 class="text-3xl font-black">Welcome back</h1>
-  <p class="mt-1 text-violet-100/70">Log in to keep collecting points.</p>
+{% from "partials/icons.html" import icon %}
+{% from "partials/password_field.html" import password_field %}
+<div class="fade-up mx-auto max-w-md pt-4 sm:pt-8">
+  <div class="text-center">
+    <span class="icon-tile icon-tile-violet mx-auto !h-14 !w-14">{{ icon("log-in", size=26) }}</span>
+    <h1 class="mt-4 text-3xl font-extrabold">Welcome back</h1>
+    <p class="mt-2 text-slate-600">Log in to keep collecting points.</p>
+  </div>
 
-  <form method="post" action="/login" class="mt-6 space-y-4">
-    <label class="block">
-      <span class="text-sm font-semibold text-violet-100/80">Username</span>
-      <input name="username" value="{{ username or '' }}" required autofocus class="input mt-1">
-    </label>
-    <label class="block">
-      <span class="text-sm font-semibold text-violet-100/80">Password</span>
-      <input name="password" type="password" required class="input mt-1">
-    </label>
-    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
-    <button type="submit" class="btn-primary w-full">Log in</button>
+  <form method="post" action="/login" class="card mt-8 space-y-5 p-6 sm:p-8">
+    {% if error %}
+      <p class="alert alert-error" role="alert">{{ icon("circle-x", size=18) }}{{ error }}</p>
+    {% endif %}
+    <div>
+      <label for="username" class="field-label">Username</label>
+      <input id="username" name="username" value="{{ username or '' }}" required autofocus
+             autocomplete="username" autocapitalize="none" spellcheck="false" class="input mt-2">
+    </div>
+    {{ password_field("current-password", invalid=error is defined and error) }}
+    <button type="submit" class="btn btn-primary btn-lg w-full">Log in</button>
   </form>
 
-  <p class="mt-6 text-center text-sm text-violet-100/70">
-    New here? <a href="/register" class="font-semibold text-white underline">Create an account</a>
-    or <a href="/" class="font-semibold text-white underline">play as guest</a>.
+  <p class="mt-6 text-center text-sm text-slate-600">
+    New here? <a href="/register" class="font-semibold text-blue-700 underline-offset-4 hover:underline">Create an account</a>
+    or <a href="/" class="font-semibold text-blue-700 underline-offset-4 hover:underline">play as a guest</a>.
   </p>
 </div>
 {% endblock %}

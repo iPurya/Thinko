@@ -1,7 +1,8 @@
 {# "X of Y answered" while a question is on screen; empty otherwise. #}
-<p id="answer-count" hx-swap-oob="true">
+{% from "partials/icons.html" import icon %}
+<div id="answer-count" hx-swap-oob="true">
   {% if room.state in ("question", "reveal") %}
     {% set answered = room.players.values()|selectattr("answer", "ne", none)|list|length %}
-    <span class="answer-count">{{ answered }} of {{ room.players|length }} answered</span>
+    <p class="answer-count tabular">{{ icon("check", size=18) }}{{ answered }} of {{ room.players|length }} answered</p>
   {% endif %}
-</p>
+</div>

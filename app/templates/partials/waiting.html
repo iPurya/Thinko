@@ -1,23 +1,25 @@
 {# The "waiting for players" screen. Only the host gets the Start button. #}
+{% from "partials/icons.html" import icon %}
 <div id="stage" hx-swap-oob="true" data-stage="waiting">
-  <div class="glass fade-up p-6 text-center sm:p-12">
-    <div class="pulse-ring mx-auto">🎮</div>
-    <h2 class="mt-6 text-3xl font-black">Get ready!</h2>
-    <p class="mt-2 text-violet-100/70">
-      Share the code <span class="font-bold text-white">{{ room.code }}</span> or invite friends from the lobby.
+  <div class="card fade-up px-6 py-10 text-center sm:px-12 sm:py-14">
+    <div class="pulse-ring mx-auto">{{ icon("users", size=34) }}</div>
+    <h2 class="mt-6 text-3xl font-extrabold">Get ready!</h2>
+    <p class="mx-auto mt-2 max-w-sm text-slate-600">
+      Share the code <span class="room-code !min-h-0 !px-2 !py-0.5 text-sm">{{ room.code }}</span> or invite friends from the lobby.
     </p>
-    <p class="mt-1 text-violet-100/70">{{ room.players|length }} player{{ "" if room.players|length == 1 else "s" }} in the room.</p>
+    <p class="mt-3 font-medium text-slate-700">
+      {{ room.players|length }} player{{ "" if room.players|length == 1 else "s" }} in the room.
+    </p>
 
     {% if player.id == room.host_id %}
       <form ws-send class="mt-8">
         <input type="hidden" name="action" value="start">
-        <button type="submit" class="btn-primary px-10 py-4 text-lg">▶ Start game</button>
+        <button type="submit" class="btn btn-primary btn-lg min-w-56">{{ icon("play", size=20) }}Start game</button>
       </form>
-      <p class="mt-3 text-sm text-violet-100/60">You are the host. Start when everyone is here.</p>
+      <p class="mt-3 text-sm text-slate-600">You are the host. Start when everyone is here.</p>
     {% else %}
-      <p class="mt-8 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2 font-semibold">
-        <span class="h-2 w-2 animate-pulse rounded-full bg-amber-300"></span>
-        Waiting for {{ room.host_name }} to start…
+      <p class="badge badge-neutral mt-8 !px-4 !py-2 !text-sm">
+        {{ icon("hourglass", size=16) }}Waiting for {{ room.host_name }} to start…
       </p>
     {% endif %}
   </div>

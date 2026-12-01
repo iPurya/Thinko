@@ -1,42 +1,47 @@
 {# The grid of room cards. Rendered inside the lobby and on every htmx refresh. #}
+{% from "partials/icons.html" import icon, category_icon %}
 {% if rooms %}
-  {# grid-cols-1 (not the default auto column) lets long room names shrink instead of overflowing. #}
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
     {% for room in rooms %}
-      <article class="glass room-card flex min-w-0 flex-col p-5 sm:p-6">
+      <article class="card card-hover room-card flex min-w-0 flex-col p-5">
         <div class="flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <h3 class="truncate text-xl font-extrabold">{{ room.name }}</h3>
-            <p class="mt-0.5 text-sm text-violet-100/70">{{ room.category_emoji }} {{ room.category_name }}</p>
+          <div class="flex min-w-0 items-center gap-3">
+            <span class="icon-tile">{{ category_icon(room.category_name, size=22) }}</span>
+            <div class="min-w-0">
+              <h3 class="truncate text-lg font-bold" title="{{ room.name }}">{{ room.name }}</h3>
+              <p class="text-sm text-slate-600">{{ room.category_name }}</p>
+            </div>
           </div>
           {% if room.state == "waiting" %}
-            <span class="status-badge status-waiting">Waiting</span>
+            <span class="badge badge-live"><span class="live-dot"></span>Waiting</span>
           {% else %}
-            <span class="status-badge status-playing">In game</span>
+            <span class="badge badge-playing">{{ icon("timer", size=13) }}In game</span>
           {% endif %}
         </div>
 
-        <dl class="mt-5 grid grid-cols-3 gap-2 text-center">
-          <div class="stat"><dt>Players</dt><dd>{{ room.players|length }}/{{ config.MAX_PLAYERS }}</dd></div>
-          <div class="stat"><dt>Questions</dt><dd>{{ room.question_count }}</dd></div>
-          <div class="stat"><dt>Seconds</dt><dd>{{ room.seconds|int }}</dd></div>
+        <dl class="room-meta mt-5">
+          <div><dt>Players</dt><dd>{{ room.players|length }}/{{ config.MAX_PLAYERS }}</dd></div>
+          <div><dt>Questions</dt><dd>{{ room.question_count }}</dd></div>
+          <div><dt>Seconds</dt><dd>{{ room.seconds|int }}</dd></div>
         </dl>
 
         <div class="mt-5 flex items-center justify-between gap-3">
-          <p class="truncate text-sm text-violet-100/70">👑 {{ room.host_name }}</p>
+          <p class="flex min-w-0 items-center gap-1.5 text-sm text-slate-600">
+            {{ icon("crown", size=16, class_="text-amber-500") }}<span class="truncate">{{ room.host_name }}</span>
+          </p>
           {% if room.can_join %}
-            <a href="/rooms/{{ room.code }}" class="btn-primary px-5 py-2">Join</a>
+            <a href="/rooms/{{ room.code }}" class="btn btn-primary btn-sm">Join {{ icon("arrow-right", size=16) }}</a>
           {% else %}
-            <a class="btn-ghost px-5 py-2" aria-disabled="true">{{ "Full" if room.is_full else "Playing" }}</a>
+            <span class="btn btn-secondary btn-sm" aria-disabled="true">{{ "Full" if room.is_full else "Playing" }}</span>
           {% endif %}
         </div>
       </article>
     {% endfor %}
   </div>
 {% else %}
-  <div class="glass grid place-items-center px-6 py-16 text-center">
-    <div class="text-5xl">🎯</div>
-    <p class="mt-4 text-xl font-bold">No rooms yet — create one!</p>
-    <p class="mt-1 text-violet-100/70">Rooms appear here as soon as someone creates them.</p>
+  <div class="card flex flex-col items-center px-6 py-16 text-center">
+    <span class="icon-tile icon-tile-violet !h-14 !w-14">{{ icon("sparkles", size=26) }}</span>
+    <p class="mt-5 text-xl font-bold">No rooms yet — create one!</p>
+    <p class="mt-1 text-slate-600">Rooms appear here as soon as someone creates them.</p>
   </div>
 {% endif %}

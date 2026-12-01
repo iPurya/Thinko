@@ -8,33 +8,35 @@
 {% set question = room.current_question %}
 {% set answered = player.answer is not none %}
 {% from "partials/option_badge.html" import option_badge %}
-{% set colors = ["tile-red", "tile-blue", "tile-yellow", "tile-green"] %}
+{% from "partials/icons.html" import icon %}
+{% set tiles = ["tile-a", "tile-b", "tile-c", "tile-d"] %}
 <div id="stage" hx-swap-oob="true" data-stage="question">
-  <div class="glass fade-up p-4 sm:p-8">
+  <div class="card fade-up p-4 sm:p-7">
     <div class="flex items-center justify-between gap-4">
-      <span class="text-sm font-bold uppercase tracking-wide text-violet-100/70">
-        Question {{ room.current_index + 1 }} / {{ room.questions|length }}
-      </span>
+      <span class="kicker">Question {{ room.current_index + 1 }} / {{ room.questions|length }}</span>
       {# Alpine.js counts down once per second; the server's timer decides. #}
-      <span class="countdown"
-            x-data="{ left: {{ seconds_left|round(0, 'ceil')|int }} }"
-            x-init="const timer = setInterval(() => { if (left > 0) { left-- } else { clearInterval(timer) } }, 1000)"
-            x-text="left + 's'">{{ seconds_left|round(0, 'ceil')|int }}s</span>
+      <span class="timer-pill" role="timer" aria-label="Seconds left">
+        {{ icon("timer", size=16) }}
+        <span x-data="{ left: {{ seconds_left|round(0, 'ceil')|int }} }"
+              x-init="const timer = setInterval(() => { if (left > 0) { left-- } else { clearInterval(timer) } }, 1000)"
+              x-text="left + 's'">{{ seconds_left|round(0, 'ceil')|int }}s</span>
+      </span>
     </div>
 
     {# Progress bar that shrinks to zero during the remaining time. #}
     <div class="timebar mt-4"><div class="timebar-fill" style="animation-duration: {{ seconds_left }}s"></div></div>
 
-    <h2 class="question-text mt-4 sm:mt-6">{{ question.text }}</h2>
+    <h2 class="question-text mt-5 sm:mt-7">{{ question.text }}</h2>
 
-    <div class="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3">
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4">
       {% for option in question.options %}
         <form ws-send>
           <input type="hidden" name="action" value="answer">
           <input type="hidden" name="choice" value="{{ loop.index0 }}">
           <button type="submit"
-                  class="answer-tile {{ colors[loop.index0] }} {% if answered and player.answer == loop.index0 %}is-chosen{% elif answered %}is-dimmed{% endif %}"
-                  {% if answered %}disabled{% endif %}>
+                  class="answer-tile {{ tiles[loop.index0] }} {% if answered and player.answer == loop.index0 %}is-chosen{% elif answered %}is-dimmed{% endif %}"
+                  {% if answered %}disabled{% endif %}
+                  aria-label="Answer {{ 'ABCD'[loop.index0] }}: {{ option }}">
             {{ option_badge(loop.index0) }}
             <span class="answer-label">{{ option }}</span>
           </button>
@@ -43,7 +45,9 @@
     </div>
 
     {% if answered %}
-      <p class="pop-in mt-5 text-center font-bold sm:mt-6 sm:text-lg">🔒 Answer locked in — waiting for the others…</p>
+      <p class="points-pop mt-6 flex items-center justify-center gap-2 font-semibold text-slate-700" role="status">
+        {{ icon("lock", size=18) }}Answer locked in — waiting for the others…
+      </p>
     {% endif %}
   </div>
 </div>

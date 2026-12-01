@@ -1,37 +1,39 @@
 {# Final results: a podium for the top three and the full ranking. #}
-{% set medals = ["🥇", "🥈", "🥉"] %}
+{% from "partials/icons.html" import icon %}
 <div id="stage" hx-swap-oob="true" data-stage="podium">
-  <div class="glass fade-up p-5 text-center sm:p-10">
-    <h2 class="text-3xl font-black sm:text-4xl">🏆 Final results</h2>
+  <div class="card fade-up p-5 text-center sm:p-10">
+    <span class="icon-tile icon-tile-gold mx-auto !h-14 !w-14">{{ icon("trophy", size=28) }}</span>
+    <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">Final results</h2>
 
     {# Podium order on screen: 2nd, 1st, 3rd. #}
-    <div class="mt-8 flex items-end justify-center gap-2 sm:mt-10 sm:gap-5">
+    <div class="mt-8 flex items-end justify-center gap-2 sm:mt-10 sm:gap-4">
       {% for place in [1, 0, 2] %}
         {% if ranking|length > place %}
           {% set p = ranking[place] %}
           <div class="podium-column" style="animation-delay: {{ [300, 600, 0][place] }}ms">
-            <div class="text-3xl">{{ medals[place] }}</div>
-            <div class="mt-1 w-full max-w-28 truncate px-1 font-extrabold">{{ p.name }}</div>
-            <div class="text-sm text-violet-100/70">{{ p.score }} pts</div>
+            {% if place == 0 %}<span class="text-amber-500">{{ icon("crown", size=28, label="Winner") }}</span>{% endif %}
+            <span class="avatar mt-1">{{ p.name[:1]|upper }}</span>
+            <div class="mt-1.5 w-full max-w-28 truncate px-1 font-display font-bold">{{ p.name }}</div>
+            <div class="tabular text-sm text-slate-600">{{ p.score }} pts</div>
             <div class="podium-step podium-{{ place + 1 }}">{{ place + 1 }}</div>
           </div>
         {% endif %}
       {% endfor %}
     </div>
 
-    <ol class="mx-auto mt-10 max-w-md space-y-2 text-left">
+    <ol class="mx-auto mt-10 max-w-md text-left">
       {% for p in ranking %}
         <li class="player-row {% if p.id == player.id %}is-me{% endif %}">
-          <span class="w-6 text-center font-black">{{ loop.index }}</span>
-          <span class="min-w-0 flex-1 truncate font-semibold">{{ p.name }}</span>
-          {% if p.is_guest %}<span class="badge-guest">Guest</span>{% endif %}
-          <span class="font-black">{{ p.score }}</span>
+          <span class="rank-badge {% if loop.index <= 3 %}rank-{{ loop.index }}{% endif %}">{{ loop.index }}</span>
+          <span class="min-w-0 flex-1 truncate font-medium">{{ p.name }}</span>
+          {% if p.is_guest %}<span class="badge badge-guest">Guest</span>{% endif %}
+          <span class="tabular font-display text-lg font-bold">{{ p.score }}</span>
         </li>
       {% endfor %}
     </ol>
 
     {% if player.is_guest %}
-      <p class="mt-6 text-sm text-violet-100/60">Guest scores are not saved. <a href="/register" class="underline">Register</a> to appear on the leaderboard.</p>
+      <p class="mt-6 text-sm text-slate-600">Guest scores are not saved. <a href="/register" class="font-semibold text-blue-700 underline-offset-4 hover:underline">Register</a> to appear on the leaderboard.</p>
     {% endif %}
 
     {# Full-width stacked buttons on phones, one row on larger screens. #}
@@ -39,11 +41,11 @@
       {% if player.id == room.host_id %}
         <form ws-send>
           <input type="hidden" name="action" value="play_again">
-          <button type="submit" class="btn-primary w-full sm:w-auto">↻ Play again</button>
+          <button type="submit" class="btn btn-primary w-full sm:w-auto">{{ icon("rotate-ccw", size=18) }}Play again</button>
         </form>
       {% endif %}
-      <a href="/leaderboard" class="btn-ghost">Leaderboard</a>
-      <a href="/lobby" class="btn-ghost">Back to lobby</a>
+      <a href="/leaderboard" class="btn btn-secondary">{{ icon("trophy", size=18) }}Leaderboard</a>
+      <a href="/lobby" class="btn btn-secondary">{{ icon("house", size=18) }}Back to lobby</a>
     </div>
   </div>
 </div>

@@ -1,7 +1,16 @@
 {# An error message shown at the top of the room page. #}
-<div id="flash" hx-swap-oob="true" class="mt-6">
-  <div class="form-error flex flex-wrap items-center justify-between gap-3 text-base">
-    <span>{{ message }}</span>
-    <a href="/lobby" class="btn-ghost px-4 py-2 text-sm">Back to lobby</a>
+{% from "partials/icons.html" import icon %}
+<div id="flash" hx-swap-oob="true" role="alert" class="mt-5">
+  <div class="alert alert-error flex-wrap items-center justify-between">
+    <span class="flex items-center gap-2">{{ icon("circle-x", size=18) }}{{ message }}</span>
+    <a href="/lobby" class="btn btn-secondary btn-sm">Back to lobby</a>
+  </div>
+</div>
+{# Also replace the "Connecting…" placeholder, so the page does not look stuck. #}
+<div id="stage" hx-swap-oob="true">
+  <div class="card flex flex-col items-center px-6 py-14 text-center">
+    <span class="icon-tile !h-14 !w-14">{{ icon("door-open", size=26) }}</span>
+    <p class="mt-4 text-lg font-bold">You are not in this room</p>
+    <p class="mt-1 text-slate-600">Pick another room from the lobby.</p>
   </div>
 </div>

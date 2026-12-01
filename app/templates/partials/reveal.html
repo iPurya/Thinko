@@ -1,45 +1,49 @@
 {# The correct answer, this player's result, and the top of the scoreboard. #}
 {% set question = room.current_question %}
 {% from "partials/option_badge.html" import option_badge %}
-{% set colors = ["tile-red", "tile-blue", "tile-yellow", "tile-green"] %}
+{% from "partials/icons.html" import icon %}
+{% set tiles = ["tile-a", "tile-b", "tile-c", "tile-d"] %}
 <div id="stage" hx-swap-oob="true" data-stage="reveal">
-  <div class="glass fade-up p-4 sm:p-8">
-    <div class="text-center">
+  <div class="card fade-up p-4 sm:p-7">
+    <div class="text-center" role="status">
       {% if player.answer is none %}
-        <p class="result-banner result-timeout">⏰ Time's up!</p>
+        <p class="result-banner result-timeout">{{ icon("clock", size=20) }}Time's up!</p>
       {% elif player.answer == question.correct %}
-        <p class="result-banner result-correct">✅ Correct! <span class="pop-in inline-block">+{{ player.last_points }}</span></p>
+        <p class="result-banner result-correct">{{ icon("circle-check", size=20) }}Correct! <span class="points-pop inline-block tabular">+{{ player.last_points }}</span></p>
       {% else %}
-        <p class="result-banner result-wrong">❌ Wrong answer</p>
+        <p class="result-banner result-wrong">{{ icon("circle-x", size=20) }}Wrong answer</p>
       {% endif %}
     </div>
 
-    <h2 class="question-text mt-4 sm:mt-6">{{ question.text }}</h2>
+    <h2 class="question-text mt-5 sm:mt-6">{{ question.text }}</h2>
 
-    <div class="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-3">
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
       {% for option in question.options %}
-        <div class="answer-tile {{ colors[loop.index0] }} {% if loop.index0 == question.correct %}is-correct{% else %}is-dimmed{% endif %}">
+        <div class="answer-tile {{ tiles[loop.index0] }} {% if loop.index0 == question.correct %}is-correct{% else %}is-dimmed{% endif %}">
           {{ option_badge(loop.index0) }}
           <span class="answer-label">{{ option }}</span>
-          {% if loop.index0 == question.correct %}<span class="answer-mark">✓</span>{% endif %}
-          {% if loop.index0 == player.answer and loop.index0 != question.correct %}<span class="answer-mark text-xs">your answer</span>{% endif %}
+          {% if loop.index0 == question.correct %}
+            <span class="answer-mark">{{ icon("check", size=18, label="Correct answer") }}</span>
+          {% elif loop.index0 == player.answer %}
+            <span class="answer-mark">Your answer</span>
+          {% endif %}
         </div>
       {% endfor %}
     </div>
 
-    <h3 class="mt-6 text-sm sm:mt-8 font-bold uppercase tracking-wide text-violet-100/70">Scoreboard</h3>
-    <ol class="mt-3 space-y-2">
+    <h3 class="mt-7 flex items-center gap-2 text-sm font-bold text-slate-600">{{ icon("trophy", size=18) }}Scoreboard</h3>
+    <ol class="mt-3">
       {% for p in ranking %}
         <li class="player-row {% if p.id == player.id %}is-me{% endif %}">
-          <span class="w-6 text-center font-black">{{ loop.index }}</span>
-          <span class="min-w-0 flex-1 truncate font-semibold">{{ p.name }}</span>
-          {% if p.last_points %}<span class="text-sm font-bold text-emerald-300">+{{ p.last_points }}</span>{% endif %}
-          <span class="w-16 text-right font-black">{{ p.score }}</span>
+          <span class="rank-badge {% if loop.index <= 3 %}rank-{{ loop.index }}{% endif %}">{{ loop.index }}</span>
+          <span class="min-w-0 flex-1 truncate font-medium">{{ p.name }}</span>
+          {% if p.last_points %}<span class="tabular text-sm font-semibold text-green-700">+{{ p.last_points }}</span>{% endif %}
+          <span class="tabular w-16 text-right font-display text-lg font-bold">{{ p.score }}</span>
         </li>
       {% endfor %}
     </ol>
 
-    <p class="mt-6 text-center text-sm text-violet-100/60">
+    <p class="mt-6 text-center text-sm text-slate-600">
       {% if room.current_index + 1 < room.questions|length %}Next question coming up…{% else %}Final results coming up…{% endif %}
     </p>
   </div>
