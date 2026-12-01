@@ -228,10 +228,6 @@ h1, h2, h3, .font-display { font-family: "Outfit", system-ui, sans-serif; letter
     background: linear-gradient(transparent 62%, rgba(245, 158, 11, 0.45) 62%, rgba(245, 158, 11, 0.45) 92%, transparent 92%);
     padding: 0 0.1em;
   }
-  .gradient-text {
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
 
   .join-box {
     display: flex; flex-direction: column; gap: 0.6rem;

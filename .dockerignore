@@ -1,7 +1,6 @@
 .git
 .venv
 .claude
-.superpowers
 .pytest_cache
 __pycache__
 *.db
