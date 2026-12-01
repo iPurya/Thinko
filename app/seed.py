@@ -24,7 +24,6 @@ def seed_questions(session: Session, path: Path) -> int:
         category = Category(
             name=item["name"],
             description=item["description"],
-            emoji=item["emoji"],
         )
         session.add(category)
         session.flush()  # gives the category its id before we use it below

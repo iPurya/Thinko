@@ -17,7 +17,7 @@ def short_grace(monkeypatch):
 
 
 def make_room():
-    return manager.create_room("Test", None, "Mixed", "🎲", 5, 10)
+    return manager.create_room("Test", None, "Mixed", 5, 10)
 
 
 def person(name: str) -> PlayerIdentity:

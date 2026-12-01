@@ -27,7 +27,6 @@ class Category(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     name: str = Field(unique=True)
     description: str
-    emoji: str
 
 
 class Question(SQLModel, table=True):

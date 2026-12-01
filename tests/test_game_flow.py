@@ -186,7 +186,7 @@ class FakeWebSocket:
 async def test_last_player_leaving_mid_game_deletes_room(engine):
     with Session(engine) as session:
         seed_questions(session, SMALL_FILE)
-    room = manager.create_room("Test", None, "Mixed", "🎲", 5, 10)
+    room = manager.create_room("Test", None, "Mixed", 5, 10)
     ws = FakeWebSocket()
     alice = manager.join(room, PlayerIdentity("guest-a", "alice", True, None), ws)
     start_game(room)

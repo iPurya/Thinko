@@ -17,7 +17,7 @@ def test_question_bank_is_valid():
     data = load_bank()
     assert [c["name"] for c in data] == EXPECTED_CATEGORIES
     for category in data:
-        assert category["emoji"] and category["description"]
+        assert category["description"]
         assert len(category["questions"]) == 15
         for q in category["questions"]:
             assert len(q["options"]) == 4 and len(set(q["options"])) == 4, q["text"]

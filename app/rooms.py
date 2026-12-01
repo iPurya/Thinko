@@ -70,7 +70,6 @@ class Room:
     name: str
     category_id: int | None            # None means "Mixed" (all categories)
     category_name: str
-    category_emoji: str
     question_count: int
     seconds: float                     # time limit per question
     host_id: str | None = None
@@ -133,7 +132,6 @@ class RoomManager:
         name: str,
         category_id: int | None,
         category_name: str,
-        category_emoji: str,
         question_count: int,
         seconds: float,
     ) -> Room:
@@ -147,7 +145,6 @@ class RoomManager:
             name=name,
             category_id=category_id,
             category_name=category_name,
-            category_emoji=category_emoji,
             question_count=question_count,
             seconds=seconds,
         )

@@ -2,7 +2,6 @@
   {
     "name": "General Knowledge",
     "description": "Everyday facts everyone should know",
-    "emoji": "🧠",
     "questions": [
       {"text": "How many days are in a leap year?", "options": ["365", "366", "364", "360"], "answer": 1},
       {"text": "How many sides does a hexagon have?", "options": ["5", "8", "6", "7"], "answer": 2},
@@ -24,7 +23,6 @@
   {
     "name": "Science",
     "description": "Physics, chemistry, biology and space",
-    "emoji": "🔬",
     "questions": [
       {"text": "What is the chemical formula for water?", "options": ["H2O", "CO2", "O2", "NaCl"], "answer": 0},
       {"text": "What is the closest star to Earth?", "options": ["Polaris", "Sirius", "The Sun", "Alpha Centauri A"], "answer": 2},
@@ -46,7 +44,6 @@
   {
     "name": "Geography",
     "description": "Countries, capitals, rivers and mountains",
-    "emoji": "🌍",
     "questions": [
       {"text": "What is the capital of Australia?", "options": ["Sydney", "Canberra", "Melbourne", "Perth"], "answer": 1},
       {"text": "Which is the longest river in Africa?", "options": ["Congo", "Niger", "Nile", "Zambezi"], "answer": 2},
@@ -68,7 +65,6 @@
   {
     "name": "History",
     "description": "Events and people that shaped the world",
-    "emoji": "📜",
     "questions": [
       {"text": "Which ancient civilization built the pyramids of Giza?", "options": ["Romans", "Greeks", "Egyptians", "Persians"], "answer": 2},
       {"text": "In which year did World War II end?", "options": ["1918", "1945", "1939", "1950"], "answer": 1},
@@ -90,7 +86,6 @@
   {
     "name": "Technology",
     "description": "Computers, the internet and programming",
-    "emoji": "💻",
     "questions": [
       {"text": "What does \"CPU\" stand for?", "options": ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Power Unit"], "answer": 0},
       {"text": "What does \"HTML\" stand for?", "options": ["High Transfer Machine Language", "Hyperlink Text Management Language", "HyperText Markup Language", "Home Tool Markup Language"], "answer": 2},
@@ -112,7 +107,6 @@
   {
     "name": "Sports",
     "description": "Games, rules and famous competitions",
-    "emoji": "⚽",
     "questions": [
       {"text": "How many players does a soccer team have on the field?", "options": ["9", "10", "11", "12"], "answer": 2},
       {"text": "In which sport is the term \"slam dunk\" used?", "options": ["Basketball", "Tennis", "Volleyball", "Baseball"], "answer": 0},

@@ -89,7 +89,6 @@ async def create_room(
         name=name,
         category_id=category.id if category else None,
         category_name=category.name if category else "Mixed",
-        category_emoji=category.emoji if category else "🎲",
         question_count=int(question_count),
         seconds=int(seconds),
     )
