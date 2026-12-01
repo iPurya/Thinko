@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2563eb">
   <title>{% block title %}Thinko{% endblock %} · Thinko</title>
-  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ static_url('img/logo.svg') }}" type="image/svg+xml">
 
   {# Fonts: Outfit for headings, Rubik for text #}
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
   {# Alpine.js: tiny bits of client-side behaviour (dialogs, countdowns) #}
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js"></script>
 
-  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="{{ static_url('css/app.css') }}">
 </head>
 <body class="min-h-dvh antialiased">
 {% from "partials/icons.html" import icon %}

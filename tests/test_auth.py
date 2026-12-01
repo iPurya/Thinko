@@ -101,3 +101,9 @@ def test_register_form_has_no_confirm_password_field(client):
     html = client.get("/register").text
     assert 'name="password"' in html
     assert 'name="confirm"' not in html and "Confirm password" not in html
+
+
+def test_static_files_are_versioned_for_cache_busting(client):
+    html = client.get("/").text
+    assert "/static/css/app.css?v=" in html
+    assert "/static/img/logo.svg?v=" in html
